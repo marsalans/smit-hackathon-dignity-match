@@ -150,10 +150,16 @@ globalThis.tailwind.config = {
             </div>
           </div>
 
-          <button id="poster-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary px-gutter-md py-gutter-md rounded border border-outline-variant hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">share</span>
-            <span class="font-label text-label-lg">Generate Safe Share Poster</span>
-          </button>
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <button id="poster-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary px-gutter-md py-gutter-md rounded border border-outline-variant hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">share</span>
+              <span class="font-label text-label-lg">Generate Safe Share Poster</span>
+            </button>
+            <button id="dossier-tts-btn" type="button" class="tts-btn inline-flex items-center justify-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-md rounded border border-outline-variant hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer" data-tts-case='{{ case | tojson | safe }}'>
+              <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">volume_up</span>
+              <span class="tts-label font-label text-label-md">Listen (Urdu/English)</span>
+            </button>
+          </div>
         </section>
 
         <!-- Right Column: Trait Breakdown, Biometric/DNA Pills, Facility Desk, Verification Form -->
@@ -290,6 +296,7 @@ globalThis.tailwind.config = {
   </div>
 
   <script src="/static/js/svg_rig.js"></script>
+  <script src="/static/js/app.js"></script>
   <script>
     const CASE_DATA = {{ case | tojson | safe }};
     const pinTitle = document.getElementById('pin-title');

@@ -1,7 +1,10 @@
-"""AI extraction engine with AQ. key auto-mode detection and 3-tier failover.
+"""AI extraction engine with AQ. key auto-mode detection, low-latency thinking=0,
+native multimodal Urdu/English audio intake, and 3-tier failover.
 
 Tier 0 (Primary): Gemini via google-genai SDK (gemini-helium -> gemini-3.8-flash)
+  - Sets thinking_budget=0 for <5s structured JSON extraction.
   - Auto-handles AQ. keys: tries standard Client(api_key=...) then vertexai=True, caching the working mode.
+  - Skips retrying vertexai=True on transient 503/capacity errors to avoid burning latency.
 Tier 1 (Failover): Groq OpenAI-compatible API (openai/gpt-oss-20b, JSON mode).
 Tier 2 (Failover): Deterministic Python Urdu / Roman Urdu / English parser (never HTTP 500).
 """
@@ -12,6 +15,7 @@ import json
 import logging
 import re
 import threading
+import time
 from typing import Any, Literal
 
 import httpx
@@ -60,8 +64,16 @@ class ExtractedProfile(BaseModel):
     summary_ur: str = ""
 
 
+class AudioExtractedProfile(ExtractedProfile):
+    transcript: str = Field(
+        default="",
+        description="Verbatim transcript of the spoken Urdu, Roman Urdu, or English voice note.",
+    )
+
+
 _gemini_mode_lock = threading.Lock()
 _cached_vertex_mode: bool | None = None  # None=untested, False=standard, True=vertexai=True
+_vertex_disabled = False
 
 SYSTEM_PROMPT = (
     "You are a clinical, compassionate humanitarian intake assistant for DignityMatch Karachi. "
@@ -73,22 +85,32 @@ SYSTEM_PROMPT = (
     "Provide a calm 1-sentence summary_en and a respectful Urdu script summary_ur."
 )
 
+AUDIO_SYSTEM_PROMPT = (
+    SYSTEM_PROMPT
+    + " Listen carefully to the attached voice note (which may be Urdu, Roman Urdu/mixed, or English). "
+    "Return a faithful `transcript` field along with all extracted non-graphic physical and clothing traits."
+)
 
-def _should_retry_vertex(exc: Exception) -> bool:
+
+def _format_engine_label(raw_engine: str) -> str:
+    if raw_engine.startswith("gemini:"):
+        model = raw_engine.split(":", 1)[1].split("(", 1)[0]
+        return f"Gemini API ({model})"
+    if raw_engine.startswith("groq:"):
+        model = raw_engine.split(":", 1)[1]
+        return f"Groq API ({model})"
+    return "Local Rule Parser"
+
+
+def _is_auth_mode_error(exc: Exception) -> bool:
     msg = str(exc).lower()
     return any(
         token in msg
         for token in (
-            "api key",
-            "api_key",
-            "invalid",
+            "api key not valid",
+            "api_key_invalid",
             "unauthorized",
             "401",
-            "403",
-            "permission",
-            "gateway",
-            "not supported",
-            "credentials",
             "unauthenticated",
         )
     )
@@ -96,39 +118,57 @@ def _should_retry_vertex(exc: Exception) -> bool:
 
 def _build_gemini_client(vertexai: bool):
     from google import genai
+    from google.genai import types
+    # Minimum allowed manual deadline in google-genai is 10s (10000ms)
+    http_opts = types.HttpOptions(timeout=12000)
     if vertexai:
-        return genai.Client(vertexai=True, api_key=GEMINI_API_KEY)
-    return genai.Client(api_key=GEMINI_API_KEY)
+        return genai.Client(vertexai=True, api_key=GEMINI_API_KEY, http_options=http_opts)
+    return genai.Client(api_key=GEMINI_API_KEY, http_options=http_opts)
+
+
+def _make_config(schema: type[BaseModel], low_latency: bool = True):
+    from google.genai import types
+    kwargs: dict[str, Any] = {
+        "response_mime_type": "application/json",
+        "response_schema": schema,
+        "temperature": 0.1,
+    }
+    if low_latency:
+        kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+    return types.GenerateContentConfig(**kwargs)
 
 
 def _call_gemini(
     notes: str,
     image_bytes: bytes | None = None,
     image_mime: str | None = None,
-) -> tuple[ExtractedProfile, str]:
-    global _cached_vertex_mode
+    audio_bytes: bytes | None = None,
+    audio_mime: str | None = None,
+    schema: type[BaseModel] = ExtractedProfile,
+) -> tuple[BaseModel, str]:
+    global _cached_vertex_mode, _vertex_disabled
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY not configured")
 
     from google.genai import types
 
-    contents: list[Any] = [f"{SYSTEM_PROMPT}\n\nIntake Notes:\n{notes}"]
-    if image_bytes and image_mime:
-        contents.append(types.Part.from_bytes(data=image_bytes, mime_type=image_mime))
+    if audio_bytes and audio_mime:
+        contents: list[Any] = [AUDIO_SYSTEM_PROMPT]
+        if notes.strip():
+            contents.append(f"Additional desk context:\n{notes}")
+        contents.append(types.Part.from_bytes(data=audio_bytes, mime_type=audio_mime))
+    else:
+        contents = [f"{SYSTEM_PROMPT}\n\nIntake Notes:\n{notes}"]
+        if image_bytes and image_mime:
+            contents.append(types.Part.from_bytes(data=image_bytes, mime_type=image_mime))
 
-    config = types.GenerateContentConfig(
-        response_mime_type="application/json",
-        response_schema=ExtractedProfile,
-        temperature=0.1,
-    )
+    config = _make_config(schema, low_latency=True)
 
-    modes_to_try: list[bool]
     with _gemini_mode_lock:
         if _cached_vertex_mode is not None:
             modes_to_try = [_cached_vertex_mode]
-        elif GEMINI_API_KEY.startswith("AQ."):
-            # Try standard first, auto-retry with vertexai=True per spec
-            modes_to_try = [False, True]
+        elif _vertex_disabled:
+            modes_to_try = [False]
         else:
             modes_to_try = [False, True]
 
@@ -145,24 +185,46 @@ def _call_gemini(
             continue
         for model_name in models:
             try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=contents,
-                    config=config,
-                )
+                try:
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=contents,
+                        config=config,
+                    )
+                except Exception as inner_exc:
+                    if "thinking" in str(inner_exc).lower():
+                        resp = client.models.generate_content(
+                            model=model_name,
+                            contents=contents,
+                            config=_make_config(schema, low_latency=False),
+                        )
+                    else:
+                        raise
                 raw_text = (resp.text or "").strip()
-                parsed = ExtractedProfile.model_validate_json(raw_text)
+                parsed = schema.model_validate_json(raw_text)
                 with _gemini_mode_lock:
                     _cached_vertex_mode = vertex_mode
                 mode_label = "vertexai" if vertex_mode else "standard"
                 return parsed, f"gemini:{model_name}({mode_label})"
             except Exception as exc:
                 last_err = exc
-                logger.warning("Gemini attempt failed (model=%s, vertex=%s): %s", model_name, vertex_mode, exc)
-                if "429" in str(exc) or "quota" in str(exc).lower():
+                msg = str(exc).lower()
+                logger.warning("Gemini attempt failed (model=%s, vertex=%s): %s", model_name, vertex_mode, str(exc)[:220])
+                if vertex_mode and ("service_disabled" in msg or "permission_denied" in msg):
+                    with _gemini_mode_lock:
+                        _vertex_disabled = True
                     break
-                if _should_retry_vertex(exc) and not vertex_mode:
+                if "429" in msg or "quota" in msg or "503" in msg or "unavailable" in msg:
+                    # On transient high-demand/503, try next model on standard mode, skip vertexai retry
+                    if not vertex_mode:
+                        continue
                     break
+                if _is_auth_mode_error(exc) and not vertex_mode:
+                    break
+        if not vertex_mode and last_err is not None and not _is_auth_mode_error(last_err):
+            # Don't burn extra latency trying Vertex AI if standard mode failed for 503/quota/payload
+            break
+
     raise RuntimeError(f"All Gemini attempts failed: {last_err}")
 
 
@@ -181,7 +243,7 @@ def _call_groq(notes: str) -> tuple[ExtractedProfile, str]:
         ],
     }
     headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
-    with httpx.Client(timeout=12.0) as client:
+    with httpx.Client(timeout=8.0) as client:
         resp = client.post(f"{GROQ_BASE_URL}/chat/completions", json=payload, headers=headers)
         resp.raise_for_status()
         data = resp.json()
@@ -251,14 +313,12 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     text = notes or ""
     low = text.lower()
 
-    # Gender
     gender: Literal["male", "female", "unknown"] = "unknown"
     if any(k in low for k in ("female", "woman", "lady", "khatoon", "aurat", "baji", "dadi", "nani", "mother", "amma", "girl", "bachi", "خاتون", "عورت", "والدہ", "بچی")):
         gender = "female"
     elif any(k in low for k in ("male", "man", "elderly", "walid", "abbu", "baba", "chacha", "uncle", "boy", "bacha", "buzurg", "مرد", "والد", "بابا", "بزرگ", "لڑکا")):
         gender = "male"
 
-    # Age extraction
     age_min, age_max = 35, 50
     range_match = re.search(r"(\d{1,2})\s*[-–to]+\s*(\d{1,2})", low)
     single_age = re.search(r"(?:age|umar|saal|yrs?|years?)\s*[:\-]?\s*(\d{1,2})|(\d{1,2})\s*(?:saal|yrs?|years?\s*old)", low)
@@ -275,7 +335,6 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     elif any(k in low for k in ("child", "kid", "bacha", "bachi", "بچہ", "بچی")):
         age_min, age_max = 6, 12
 
-    # Build
     build: Literal["slim", "medium", "broad", "heavy"] = "medium"
     if any(k in low for k in ("slim", "thin", "patla", "weak", "دبلا", "پتلا")):
         build = "slim"
@@ -284,7 +343,6 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     elif any(k in low for k in ("broad", "tall", "lamba", "lambe")):
         build = "broad"
 
-    # Hair & facial hair & eyewear
     hair_style = "short"
     if any(k in low for k in ("hijab", "dupatta", "chadar", "scarf", "حجاب", "دوپٹہ")):
         hair_style = "hijab"
@@ -305,7 +363,6 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
 
     eyewear = any(k in low for k in ("glass", "glasses", "spectacle", "chashma", "ainak", "عینک", "چشمہ"))
 
-    # Colors
     found_colors: list[tuple[str, str]] = []
     for keywords, name, hex_code in COLOR_MAP:
         if any(kw in low for kw in keywords):
@@ -315,7 +372,6 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     top_color_name, top_color_hex = found_colors[0] if found_colors else ("navy", "#1E3A5F")
     bottom_color_name, bottom_color_hex = found_colors[1] if len(found_colors) > 1 else ("charcoal", "#334155")
 
-    # Garments
     top_garment = "shalwar kameez"
     for keywords, gname in TOP_GARMENTS:
         if any(kw in low for kw in keywords):
@@ -328,7 +384,6 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
             bottom_garment = gname
             break
 
-    # Pattern
     pattern: Literal["solid", "striped", "checkered", "floral", "plain"] = "solid"
     if any(k in low for k in ("stripe", "striped", "dharidar", "lining")):
         pattern = "striped"
@@ -337,14 +392,12 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     elif any(k in low for k in ("floral", "print", "phool")):
         pattern = "floral"
 
-    # Karachi zone
     karachi_zone = "Karachi Central"
     for keywords, zname in KARACHI_ZONES:
         if any(kw in low for kw in keywords):
             karachi_zone = zname
             break
 
-    # Body markers
     markers: list[BodyMarker] = []
     if any(k in low for k in ("left forearm", "baayen haath", "bayen haath", "baye hath", "baayen bazu", "forearm scar", "بائیں بازو")):
         if any(k in low for k in ("scar", "zakham", "nishan", "زخم", "نشان")):
@@ -362,13 +415,12 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     if any(k in low for k in ("ring", "angoothi", "انگوٹھی")):
         markers.append(BodyMarker(zone="right_hand", type="ring", note="Metal ring logged in safe custody"))
 
-    # Items
     items: list[str] = []
     if any(k in low for k in ("silver watch", "chandi ghari")):
         items.append("Silver analog watch")
     elif any(k in low for k in ("watch", "ghari", "ghadi", "گھڑی")):
         items.append("Analog wristwatch")
-    if any(k in low for k in ("chappal", "sandal", "shoes", "joota", "چپل")):
+    if any(k in low for k in ("chappal", "sandal", "sandals", "shoes", "joota", "چپل")):
         items.append("Chappal / sandals")
     if any(k in low for k in ("ring", "angoothi", "انگوٹھی")):
         items.append("Personal ring")
@@ -412,20 +464,78 @@ def deterministic_parse(notes: str) -> ExtractedProfile:
     )
 
 
+def extract_profile_with_telemetry(
+    notes: str,
+    image_bytes: bytes | None = None,
+    image_mime: str | None = None,
+    allow_remote: bool = True,
+) -> tuple[ExtractedProfile, dict[str, Any]]:
+    """3-tier extraction returning (profile, telemetry). Never raises HTTP 500."""
+    t0 = time.perf_counter()
+    raw_engine = "local:deterministic_rules"
+    profile: ExtractedProfile | None = None
+
+    if allow_remote:
+        try:
+            res, raw_engine = _call_gemini(notes, image_bytes=image_bytes, image_mime=image_mime, schema=ExtractedProfile)
+            profile = res  # type: ignore[assignment]
+        except Exception as exc:
+            logger.warning("Tier 0 Gemini failed, falling back to Groq: %s", str(exc)[:220])
+            try:
+                profile, raw_engine = _call_groq(notes)
+            except Exception as g_exc:
+                logger.warning("Tier 1 Groq failed, falling back to deterministic parser: %s", str(g_exc)[:220])
+
+    if profile is None:
+        profile = deterministic_parse(notes)
+        raw_engine = "local:deterministic_rules"
+
+    latency_ms = max(1, int((time.perf_counter() - t0) * 1000))
+    return profile, {
+        "ai_engine": raw_engine,
+        "ai_engine_used": _format_engine_label(raw_engine),
+        "ai_latency_ms": latency_ms,
+    }
+
+
 def extract_profile(
     notes: str,
     image_bytes: bytes | None = None,
     image_mime: str | None = None,
     allow_remote: bool = True,
 ) -> tuple[ExtractedProfile, str]:
-    """3-tier extraction: Gemini -> Groq -> Deterministic parser. Never raises HTTP 500."""
-    if allow_remote:
-        try:
-            return _call_gemini(notes, image_bytes=image_bytes, image_mime=image_mime)
-        except Exception as exc:
-            logger.warning("Tier 0 Gemini failed, falling back to Groq: %s", exc)
-        try:
-            return _call_groq(notes)
-        except Exception as exc:
-            logger.warning("Tier 1 Groq failed, falling back to deterministic parser: %s", exc)
-    return deterministic_parse(notes), "local:deterministic_rules"
+    """Backwards-compatible wrapper returning (profile, raw_engine_string)."""
+    profile, tel = extract_profile_with_telemetry(
+        notes, image_bytes=image_bytes, image_mime=image_mime, allow_remote=allow_remote
+    )
+    return profile, tel["ai_engine"]
+
+
+def extract_profile_from_audio(
+    audio_bytes: bytes,
+    audio_mime: str = "audio/webm",
+    context_notes: str = "",
+) -> tuple[AudioExtractedProfile, dict[str, Any]]:
+    """Native Gemini multimodal audio transcription + structured extraction in one call."""
+    t0 = time.perf_counter()
+    try:
+        res, raw_engine = _call_gemini(
+            notes=context_notes,
+            audio_bytes=audio_bytes,
+            audio_mime=audio_mime,
+            schema=AudioExtractedProfile,
+        )
+        profile: AudioExtractedProfile = res  # type: ignore[assignment]
+    except Exception as exc:
+        logger.warning("Gemini multimodal audio failed (%s); falling back safely", str(exc)[:220])
+        fallback = deterministic_parse(context_notes or "Elderly adult male Karachi welfare intake")
+        transcript = context_notes.strip() or "[Audio received — live transcription temporarily unavailable, please type or retry]"
+        profile = AudioExtractedProfile(**fallback.model_dump(), transcript=transcript)
+        raw_engine = "local:deterministic_rules"
+
+    latency_ms = max(1, int((time.perf_counter() - t0) * 1000))
+    return profile, {
+        "ai_engine": raw_engine,
+        "ai_engine_used": _format_engine_label(raw_engine),
+        "ai_latency_ms": latency_ms,
+    }

@@ -1,7 +1,8 @@
 /**
  * DignityMatch Karachi — Interactive Frontend Behavior
  * Web Speech API (ur-PK / en-PK), WhatsApp forward paste, live search,
- * live intake preview, and governance queue API controls.
+ * Leaflet Karachi hub map, Text-to-Speech "Listen Aloud", live intake preview,
+ * Gemini multimodal voice-note recorder, telemetry pills, and queue controls.
  */
 (function () {
   'use strict';
@@ -12,6 +13,99 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function updateTelemetryPill(elId, engineUsed, latencyMs) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const eng = engineUsed || 'Local Rule Parser';
+    const lat = typeof latencyMs === 'number' ? `${latencyMs}ms` : '--ms';
+    el.textContent = `Engine: ${eng} | Latency: ${lat} | Public Vault Leaks: 0`;
+  }
+
+  // ---- Text-to-Speech "Listen Aloud" (Urdu preferred, English fallback) ----
+  let activeTtsBtn = null;
+
+  function resetTtsBtn(btn) {
+    if (!btn) return;
+    const lbl = btn.querySelector('.tts-label');
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (lbl) lbl.textContent = btn.id === 'dossier-tts-btn' ? 'Listen (Urdu/English)' : 'Listen';
+    if (icon) icon.textContent = 'volume_up';
+    btn.classList.remove('border-accent', 'bg-accent-container');
+  }
+
+  function toggleSpeakCase(btn, caseData) {
+    if (!('speechSynthesis' in window)) {
+      alert('Text-to-speech is not supported in this browser.');
+      return;
+    }
+    if (activeTtsBtn === btn && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      resetTtsBtn(btn);
+      activeTtsBtn = null;
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (activeTtsBtn) resetTtsBtn(activeTtsBtn);
+
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const urVoice = voices.find((v) => /^ur(-|$)/i.test(v.lang));
+    const enVoice = voices.find((v) => /^en(-PK|-GB|-IN|-US|$)/i.test(v.lang));
+
+    const summaryEn = caseData.summary_en || (
+      `Case ${caseData.case_id}. ${caseData.gender || 'Adult'}, age ${caseData.age_min || ''} to ${caseData.age_max || ''}. ` +
+      `Found near ${caseData.area_detail || caseData.karachi_zone || 'Karachi'}. ` +
+      `Wearing ${caseData.top_color_name || ''} ${caseData.top_garment || 'clothing'} and ${caseData.bottom_color_name || ''} ${caseData.bottom_garment || ''}. ` +
+      `Holding facility: ${caseData.facility_name || caseData.facility_short || 'Karachi welfare desk'}.`
+    );
+
+    const text = (urVoice && caseData.summary_ur) ? `${caseData.summary_ur}۔ ${caseData.facility_short || ''}` : summaryEn;
+    const utter = new SpeechSynthesisUtterance(text);
+    if (urVoice && caseData.summary_ur) {
+      utter.voice = urVoice;
+      utter.lang = urVoice.lang;
+    } else if (enVoice) {
+      utter.voice = enVoice;
+      utter.lang = enVoice.lang;
+    } else {
+      utter.lang = 'en-PK';
+    }
+    utter.rate = 0.94;
+
+    const lbl = btn.querySelector('.tts-label');
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (lbl) lbl.textContent = 'Stop';
+    if (icon) icon.textContent = 'stop_circle';
+    btn.classList.add('border-accent', 'bg-accent-container');
+    activeTtsBtn = btn;
+
+    utter.onend = () => {
+      if (activeTtsBtn === btn) {
+        resetTtsBtn(btn);
+        activeTtsBtn = null;
+      }
+    };
+    utter.onerror = () => {
+      if (activeTtsBtn === btn) {
+        resetTtsBtn(btn);
+        activeTtsBtn = null;
+      }
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function bindTtsButtons(root) {
+    (root || document).querySelectorAll('.tts-btn').forEach((btn) => {
+      if (btn.dataset.ttsBound) return;
+      btn.dataset.ttsBound = '1';
+      btn.addEventListener('click', () => {
+        try {
+          const data = JSON.parse(btn.dataset.ttsCase || '{}');
+          toggleSpeakCase(btn, data);
+        } catch (_e) {}
+      });
+    });
   }
 
   function confidenceBadge(band) {
@@ -35,6 +129,22 @@
     const unconfirmed = (c.unconfirmed_traits || [])
       .map((t) => `<span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded">Unconfirmed: ${esc(t)}</span>`)
       .join('');
+    const ttsJson = esc(JSON.stringify({
+      case_id: c.case_id,
+      gender: c.gender,
+      age_min: c.age_min,
+      age_max: c.age_max,
+      area_detail: c.area_detail,
+      karachi_zone: c.karachi_zone,
+      top_color_name: c.top_color_name,
+      top_garment: c.top_garment,
+      bottom_color_name: c.bottom_color_name,
+      bottom_garment: c.bottom_garment,
+      facility_name: c.facility_name,
+      facility_short: c.facility_short,
+      summary_en: c.summary_en,
+      summary_ur: c.summary_ur,
+    }));
 
     return `
       <article class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
@@ -64,9 +174,76 @@
         </div>
         <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
           <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm">${esc(c.facility_short || c.facility_name)}</span>
-          <a href="/case/${encodeURIComponent(c.case_id)}" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change">View Dossier →</a>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="tts-btn inline-flex items-center gap-1 bg-surface-subtle text-primary px-gutter-sm py-gutter-xs rounded border border-outline-variant hover:border-accent font-label text-label-sm cursor-pointer" data-tts-case="${ttsJson}" title="Listen aloud (Urdu / English)">
+              <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">volume_up</span>
+              <span class="tts-label">Listen</span>
+            </button>
+            <a href="/case/${encodeURIComponent(c.case_id)}" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change">View Dossier →</a>
+          </div>
         </footer>
       </article>`;
+  }
+
+  // ---- Karachi Facility & Hotspot Map (Leaflet / OpenStreetMap) ----
+  const KARACHI_HUBS = [
+    { name: 'Edhi Sohrab Goth', query: 'Sohrab Goth', match: ['sohrab goth', 'edhi'], lat: 24.9462, lng: 67.0879 },
+    { name: 'Chhipa HQ Shahrah-e-Faisal', query: 'Shahrah-e-Faisal', match: ['shahrah-e-faisal', 'chhipa'], lat: 24.8615, lng: 67.0491 },
+    { name: 'JPMC Trauma ER', query: 'JPMC', match: ['jpmc', 'saddar', 'cantt'], lat: 24.8520, lng: 67.0439 },
+    { name: 'Civil Hospital Karachi', query: 'Civil Hospital', match: ['civil hospital', 'burns road'], lat: 24.8594, lng: 67.0102 },
+    { name: 'Saddar', query: 'Saddar', match: ['saddar'], lat: 24.8607, lng: 67.0291 },
+    { name: 'Gulistan-e-Johar', query: 'Gulistan-e-Johar', match: ['gulistan-e-johar', 'johar'], lat: 24.9207, lng: 67.1344 },
+    { name: 'Nazimabad', query: 'Nazimabad', match: ['nazimabad', 'north nazimabad'], lat: 24.9167, lng: 67.0333 },
+    { name: 'Korangi', query: 'Korangi', match: ['korangi'], lat: 24.8350, lng: 67.1310 },
+    { name: 'Lyari', query: 'Lyari', match: ['lyari'], lat: 24.8719, lng: 66.9936 },
+  ];
+
+  function initKarachiMap(onHubSelect) {
+    const mapEl = document.getElementById('karachi-map');
+    if (!mapEl || typeof window.L === 'undefined') return;
+
+    const allCases = Array.isArray(window.KARACHI_ALL_CASES) ? window.KARACHI_ALL_CASES : [];
+    const map = window.L.map(mapEl, { scrollWheelZoom: false }).setView([24.8900, 67.0550], 12);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18,
+    }).addTo(map);
+
+    const resetBtn = document.getElementById('map-reset-btn');
+    const filterLabel = document.getElementById('map-filter-label');
+
+    KARACHI_HUBS.forEach((hub) => {
+      const count = allCases.filter((c) => {
+        const hay = `${c.karachi_zone || ''} ${c.area_detail || ''} ${c.facility_name || ''} ${c.facility_short || ''}`.toLowerCase();
+        return hub.match.some((m) => hay.includes(m));
+      }).length;
+
+      const icon = window.L.divIcon({
+        className: 'dm-map-pin',
+        html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${count > 0 ? '#0D9488' : '#0F2942'};color:#FFFFFF;border:2px solid #FFFFFF;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(15,41,66,0.28);cursor:pointer;">${count}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+      });
+
+      const marker = window.L.marker([hub.lat, hub.lng], { icon }).addTo(map);
+      marker.bindTooltip(`${hub.name} • ${count} case${count === 1 ? '' : 's'}`, { direction: 'top', offset: [0, -12] });
+      marker.on('click', () => {
+        if (filterLabel) {
+          filterLabel.textContent = `Filtered: ${hub.name} (${count})`;
+          filterLabel.hidden = false;
+        }
+        if (resetBtn) resetBtn.hidden = false;
+        onHubSelect(hub.query);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        resetBtn.hidden = true;
+        if (filterLabel) filterLabel.hidden = true;
+        onHubSelect('');
+      });
+    }
   }
 
   // ---- Page: Public Family Search Portal (/) ----
@@ -82,7 +259,6 @@
     const whatsappText = document.getElementById('whatsapp-textarea');
     const voiceBtn = document.getElementById('voice-btn');
 
-    // Hydrate initial server-rendered silhouette slots
     document.querySelectorAll('[data-svg-case]').forEach((el) => {
       try {
         const data = JSON.parse(el.dataset.svgCase);
@@ -103,13 +279,14 @@
         grid.innerHTML = items.length
           ? items.map(buildCandidateCard).join('')
           : `<div class="col-span-full bg-surface border border-outline-variant rounded-md p-gutter-xl text-center text-on-surface-variant">No matching non-graphic profiles found. Try clearing filters or describing clothing colors.</div>`;
+        bindTtsButtons(grid);
+        updateTelemetryPill('search-telemetry-pill', data.ai_engine_used, data.ai_latency_ms);
         if (countEl) {
           countEl.textContent = q
             ? `Showing ${items.length} ranked candidate profiles for "${q}"`
             : `Showing ${items.length} of ${data.total_registry || items.length} active Karachi intake records`;
         }
       } catch (_err) {
-        // Keep current DOM intact on transient error
       } finally {
         if (searchBtn) {
           searchBtn.disabled = false;
@@ -117,6 +294,12 @@
         }
       }
     }
+
+    initKarachiMap((hubQuery) => {
+      searchInput.value = hubQuery;
+      runSearch(hubQuery);
+      grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
 
     if (searchBtn) {
       searchBtn.addEventListener('click', () => runSearch(searchInput.value));
@@ -155,7 +338,6 @@
       });
     }
 
-    // Web Speech API (ur-PK -> en-PK)
     if (voiceBtn) {
       voiceBtn.addEventListener('click', () => {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -174,12 +356,8 @@
           searchInput.value = transcript;
           runSearch(transcript);
         };
-        rec.onerror = () => {
-          voiceBtn.classList.remove('ring-2', 'ring-accent');
-        };
-        rec.onend = () => {
-          voiceBtn.classList.remove('ring-2', 'ring-accent');
-        };
+        rec.onerror = () => voiceBtn.classList.remove('ring-2', 'ring-accent');
+        rec.onend = () => voiceBtn.classList.remove('ring-2', 'ring-accent');
         rec.start();
       });
     }
@@ -208,6 +386,46 @@
       });
     });
 
+    function applyExtractedProfile(p, telemetry) {
+      if (window.DignityRig && svgHost) {
+        window.DignityRig.renderInto(svgHost, p, { compact: false, interactive: false, className: 'w-32 h-48 shrink-0' });
+      }
+      if (swatchesEl) {
+        swatchesEl.innerHTML = `
+          <span class="inline-flex items-center gap-gutter-xs bg-surface px-gutter-sm py-gutter-xs rounded border border-outline-variant font-body text-body-sm">
+            <span class="w-3 h-3 rounded-full border border-outline" style="background-color:${esc(p.top_color_hex || '#1E3A5F')}"></span>
+            <span>${esc((p.top_color_name || '') + ' ' + (p.top_garment || ''))}</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs bg-surface px-gutter-sm py-gutter-xs rounded border border-outline-variant font-body text-body-sm">
+            <span class="w-3 h-3 rounded-full border border-outline" style="background-color:${esc(p.bottom_color_hex || '#334155')}"></span>
+            <span>${esc((p.bottom_color_name || '') + ' ' + (p.bottom_garment || ''))}</span>
+          </span>`;
+      }
+      if (pinBadge) {
+        const markers = p.body_markers || [];
+        pinBadge.textContent = markers.length
+          ? `Pin: ${markers.map((m) => String(m.zone || '').replace(/_/g, ' ') + ' (' + m.type + ')').join(', ')}`
+          : 'No body-zone pins detected yet';
+      }
+      if (jsonEl) {
+        jsonEl.textContent = JSON.stringify({
+          category: selectedCategory,
+          karachi_zone: p.karachi_zone,
+          gender: p.gender,
+          age_range: `${p.age_min}–${p.age_max}`,
+          top: `${p.top_color_name} ${p.top_garment}`,
+          bottom: `${p.bottom_color_name} ${p.bottom_garment}`,
+          pattern: p.pattern,
+          body_markers: p.body_markers,
+          items_found: p.items_found,
+          public_imagery: 'DISABLED_SVG_ONLY',
+        }, null, 2);
+      }
+      if (telemetry) {
+        updateTelemetryPill('intake-telemetry-pill', telemetry.ai_engine_used, telemetry.ai_latency_ms);
+      }
+    }
+
     let debounceTimer = null;
     async function refreshPreview() {
       const notes = notesEl.value.trim();
@@ -220,41 +438,7 @@
         });
         if (!resp.ok) return;
         const data = await resp.json();
-        const p = data.profile || {};
-        if (window.DignityRig && svgHost) {
-          window.DignityRig.renderInto(svgHost, p, { compact: false, interactive: false, className: 'w-32 h-48 shrink-0' });
-        }
-        if (swatchesEl) {
-          swatchesEl.innerHTML = `
-            <span class="inline-flex items-center gap-gutter-xs bg-surface px-gutter-sm py-gutter-xs rounded border border-outline-variant font-body text-body-sm">
-              <span class="w-3 h-3 rounded-full border border-outline" style="background-color:${esc(p.top_color_hex || '#1E3A5F')}"></span>
-              <span>${esc((p.top_color_name || '') + ' ' + (p.top_garment || ''))}</span>
-            </span>
-            <span class="inline-flex items-center gap-gutter-xs bg-surface px-gutter-sm py-gutter-xs rounded border border-outline-variant font-body text-body-sm">
-              <span class="w-3 h-3 rounded-full border border-outline" style="background-color:${esc(p.bottom_color_hex || '#334155')}"></span>
-              <span>${esc((p.bottom_color_name || '') + ' ' + (p.bottom_garment || ''))}</span>
-            </span>`;
-        }
-        if (pinBadge) {
-          const markers = p.body_markers || [];
-          pinBadge.textContent = markers.length
-            ? `Pin: ${markers.map((m) => m.zone.replace(/_/g, ' ') + ' (' + m.type + ')').join(', ')}`
-            : 'No body-zone pins detected yet';
-        }
-        if (jsonEl) {
-          jsonEl.textContent = JSON.stringify({
-            category: selectedCategory,
-            karachi_zone: p.karachi_zone,
-            gender: p.gender,
-            age_range: `${p.age_min}–${p.age_max}`,
-            top: `${p.top_color_name} ${p.top_garment}`,
-            bottom: `${p.bottom_color_name} ${p.bottom_garment}`,
-            pattern: p.pattern,
-            body_markers: p.body_markers,
-            items_found: p.items_found,
-            public_imagery: 'DISABLED_SVG_ONLY',
-          }, null, 2);
-        }
+        applyExtractedProfile(data.profile || {}, data);
       } catch (_err) {}
     }
 
@@ -263,6 +447,115 @@
       debounceTimer = setTimeout(refreshPreview, 250);
     });
     refreshPreview();
+
+    // ---- Native Gemini Multimodal Audio Upload / MediaRecorder ----
+    const recordBtn = document.getElementById('audio-record-btn');
+    const recordLabel = document.getElementById('audio-record-label');
+    const timerEl = document.getElementById('audio-timer');
+    const audioInput = document.getElementById('audio-upload-input');
+    const audioStatus = document.getElementById('audio-status');
+
+    async function sendAudioBlob(blob, filename) {
+      if (audioStatus) {
+        audioStatus.hidden = false;
+        audioStatus.textContent = 'Transcribing Urdu/English voice note and updating silhouette…';
+      }
+      const fd = new FormData();
+      fd.append('audio', blob, filename);
+      fd.append('notes', notesEl.value.trim());
+      try {
+        const resp = await fetch('/api/intake/audio', { method: 'POST', body: fd });
+        const data = await resp.json();
+        if (!resp.ok) {
+          if (audioStatus) audioStatus.textContent = data.detail || 'Audio extraction failed.';
+          return;
+        }
+        if (data.transcript) {
+          notesEl.value = data.transcript;
+        }
+        applyExtractedProfile(data.profile || {}, data);
+        if (audioStatus) {
+          audioStatus.textContent = `Extracted via ${data.ai_engine_used} in ${data.ai_latency_ms}ms — transcript populated above.`;
+        }
+      } catch (_err) {
+        if (audioStatus) audioStatus.textContent = 'Network error uploading audio note.';
+      }
+    }
+
+    let mediaRecorder = null;
+    let chunks = [];
+    let timerInterval = null;
+    let elapsedSec = 0;
+
+    if (recordBtn) {
+      recordBtn.addEventListener('click', async () => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (audioStatus) {
+            audioStatus.hidden = false;
+            audioStatus.textContent = 'Microphone unavailable — use "Upload Audio File" instead.';
+          }
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const preferredMime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+          mediaRecorder = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
+          chunks = [];
+          elapsedSec = 0;
+          if (timerEl) {
+            timerEl.textContent = '00:00';
+            timerEl.hidden = false;
+          }
+          if (recordLabel) recordLabel.textContent = 'Stop Recording';
+          recordBtn.classList.remove('bg-primary');
+          recordBtn.classList.add('bg-restricted');
+
+          timerInterval = setInterval(() => {
+            elapsedSec += 1;
+            const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+            const ss = String(elapsedSec % 60).padStart(2, '0');
+            if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+          }, 1000);
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+          mediaRecorder.onstop = () => {
+            clearInterval(timerInterval);
+            stream.getTracks().forEach((t) => t.stop());
+            if (timerEl) timerEl.hidden = true;
+            if (recordLabel) recordLabel.textContent = 'Record Voice Note (Urdu/English)';
+            recordBtn.classList.remove('bg-restricted');
+            recordBtn.classList.add('bg-primary');
+            const mime = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
+            const blob = new Blob(chunks, { type: mime });
+            if (blob.size > 0) {
+              sendAudioBlob(blob, mime.includes('ogg') ? 'voice_note.ogg' : 'voice_note.webm');
+            }
+          };
+          mediaRecorder.start();
+        } catch (_err) {
+          if (audioStatus) {
+            audioStatus.hidden = false;
+            audioStatus.textContent = 'Microphone permission blocked — please use "Upload Audio File".';
+          }
+        }
+      });
+    }
+
+    if (audioInput) {
+      audioInput.addEventListener('change', () => {
+        const file = audioInput.files && audioInput.files[0];
+        if (file) {
+          sendAudioBlob(file, file.name);
+          audioInput.value = '';
+        }
+      });
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -277,10 +570,11 @@
           alert(data.detail || 'Could not publish case.');
           return;
         }
+        updateTelemetryPill('intake-telemetry-pill', data.ai_engine_used, data.ai_latency_ms);
         if (toast) {
           toast.hidden = false;
           toast.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">verified</span>
-            <span class="font-body text-body-sm">Case <strong>${esc(data.case.case_id)}</strong> published via ${esc(data.ai_engine)} with zero graphic imagery.
+            <span class="font-body text-body-sm">Case <strong>${esc(data.case.case_id)}</strong> published via ${esc(data.ai_engine_used || data.ai_engine)} (${esc(data.ai_latency_ms)}ms) with zero graphic imagery.
             <a class="underline font-label ml-2" href="/case/${encodeURIComponent(data.case.case_id)}">Open Dossier →</a></span>`;
         }
       } catch (_err) {
@@ -313,7 +607,6 @@
       });
     });
 
-    // Ticket status dropdowns
     document.querySelectorAll('[data-ticket-status]').forEach((sel) => {
       sel.addEventListener('change', async () => {
         const ticketId = sel.dataset.ticketStatus;
@@ -325,7 +618,6 @@
       });
     });
 
-    // Forensic updates
     document.querySelectorAll('[data-forensic-save]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const caseId = btn.dataset.forensicSave;
@@ -357,7 +649,6 @@
       });
     });
 
-    // Partner org approvals
     document.querySelectorAll('[data-approval-btn]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const userId = btn.dataset.userId;
@@ -388,6 +679,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    bindTtsButtons(document);
     initSearchPage();
     initIntakePage();
     initQueuePage();

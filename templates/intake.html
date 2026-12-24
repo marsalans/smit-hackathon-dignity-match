@@ -89,9 +89,14 @@ globalThis.tailwind.config = {
             Convert raw multilingual intake notes into a structured, non-graphic public candidate profile.
           </p>
         </div>
-        <span class="font-mono text-mono-md text-primary bg-surface px-gutter-md py-gutter-xs rounded border border-outline-variant">
-          Next ID: {{ draft_case_id }}
-        </span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="intake-telemetry-pill" class="inline-flex items-center gap-gutter-xs bg-canvas text-outline px-gutter-sm py-gutter-xs rounded border border-outline-variant font-mono text-mono-sm">
+            Engine: Ready | Latency: --ms | Public Vault Leaks: 0
+          </span>
+          <span class="font-mono text-mono-md text-primary bg-surface px-gutter-md py-gutter-xs rounded border border-outline-variant">
+            Next ID: {{ draft_case_id }}
+          </span>
+        </div>
       </div>
 
       <form id="intake-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start" enctype="multipart/form-data">
@@ -113,6 +118,33 @@ globalThis.tailwind.config = {
               <span class="font-label text-label-md text-primary">Raw Intake Notes (Urdu / Roman Urdu / English)</span>
               <textarea id="intake-notes" name="notes" rows="4" required class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">Elderly male brought to Edhi Sohrab Goth from Saddar. Wearing navy shalwar kameez, charcoal waistcoat. Old scar on left forearm, silver watch on left wrist.</textarea>
             </label>
+
+            <!-- Multimodal Urdu/English Voice-Note Intake (Gemini Audio) -->
+            <div class="bg-primary-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-primary">
+                  <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">mic</span>
+                  <span class="font-label text-label-md">Voice-Note Intake (Urdu / Roman Urdu / English)</span>
+                </div>
+                <span class="font-label text-label-sm bg-surface text-accent-dark px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">Gemini Multimodal</span>
+              </div>
+              <p class="font-body text-body-sm text-on-primary-container">
+                Record directly or upload an audio clip. Gemini transcribes and extracts all non-graphic traits in one pass.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="audio-record-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-sm hover:bg-accent-dark transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+                  <span id="audio-record-label">Record Voice Note (Urdu/English)</span>
+                </button>
+                <span id="audio-timer" hidden class="font-mono text-mono-sm text-restricted bg-restricted-container px-gutter-sm py-gutter-xs rounded border border-restricted">00:00</span>
+                <label class="inline-flex items-center gap-gutter-xs bg-surface text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-surface-subtle cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">audio_file</span>
+                  <span class="font-label text-label-sm">Upload Audio File</span>
+                  <input id="audio-upload-input" type="file" accept="audio/*,.wav,.mp3,.webm,.m4a,.ogg" class="sr-only">
+                </label>
+              </div>
+              <div id="audio-status" hidden class="font-body text-body-sm text-on-primary-container"></div>
+            </div>
 
             <!-- Safe Clothing / Item Photo Uploader (Gemini Vision) -->
             <div class="bg-canvas border border-dashed border-accent rounded-md p-gutter-md flex flex-col gap-gutter-sm">

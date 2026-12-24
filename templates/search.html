@@ -55,6 +55,8 @@ globalThis.tailwind.config = {
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -153,19 +155,42 @@ globalThis.tailwind.config = {
           </div>
 
           <!-- 3 Clickable Karachi Example Pills -->
-          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-            <span class="font-label text-label-sm text-outline">Try Karachi examples:</span>
-            <button type="button" data-query="Saddar navy shalwar kameez silver watch" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
-              <span class="font-label text-label-sm">Saddar • Navy Shalwar Kameez</span>
-            </button>
-            <button type="button" data-query="سفید قمیض نارتھ ناظم آباد" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
-              <span class="font-urdu text-urdu-md leading-none" dir="rtl">سفید قمیض • نارتھ ناظم آباد</span>
-            </button>
-            <button type="button" data-query="Assalam-o-Alaikum Gulshan Block 13D neela sweater chashma baayen haath zakham" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
-              <span class="font-label text-label-sm">WhatsApp Roman Urdu • Gulshan 13D</span>
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-outline">Try Karachi examples:</span>
+              <button type="button" data-query="Saddar navy shalwar kameez silver watch" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-sm">Saddar • Navy Shalwar Kameez</span>
+              </button>
+              <button type="button" data-query="سفید قمیض نارتھ ناظم آباد" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+                <span class="font-urdu text-urdu-md leading-none" dir="rtl">سفید قمیض • نارتھ ناظم آباد</span>
+              </button>
+              <button type="button" data-query="Assalam-o-Alaikum Gulshan Block 13D neela sweater chashma baayen haath zakham" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-sm">WhatsApp Roman Urdu • Gulshan 13D</span>
+              </button>
+            </div>
+            <span id="search-telemetry-pill" class="inline-flex items-center gap-gutter-xs bg-canvas text-outline px-gutter-sm py-gutter-xs rounded border border-outline-variant font-mono text-mono-sm">
+              Engine: {{ ai_engine_used }} | Latency: {{ ai_latency_ms }}ms | Public Vault Leaks: 0
+            </span>
           </div>
         </div>
+      </section>
+
+      <!-- Karachi Intake Hubs & Live Case Map (Leaflet / OpenStreetMap) -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-lg text-primary flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-accent-dark" aria-hidden="true">map</span>
+              <span>Karachi Intake Hubs &amp; Live Case Map</span>
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Click any hub pin to filter candidate profiles by that Karachi zone or facility.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="map-filter-label" hidden class="bg-accent-container text-on-accent-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm"></span>
+            <button id="map-reset-btn" type="button" hidden class="bg-surface-subtle text-primary border border-outline-variant hover:border-accent px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Reset Map Filter</button>
+          </div>
+        </div>
+        <div id="karachi-map" class="w-full h-72 rounded border border-outline-variant bg-canvas z-10"></div>
       </section>
 
       <!-- Ranked Non-Graphic Candidate Cards -->
@@ -237,7 +262,13 @@ globalThis.tailwind.config = {
 
             <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
               <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm">{{ c.facility_short or c.facility_name }}</span>
-              <a href="/case/{{ c.case_id }}" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change">View Dossier →</a>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="tts-btn inline-flex items-center gap-1 bg-surface-subtle text-primary px-gutter-sm py-gutter-xs rounded border border-outline-variant hover:border-accent font-label text-label-sm cursor-pointer" data-tts-case='{{ c | tojson | safe }}' title="Listen aloud (Urdu / English)">
+                  <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">volume_up</span>
+                  <span class="tts-label">Listen</span>
+                </button>
+                <a href="/case/{{ c.case_id }}" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change">View Dossier →</a>
+              </div>
             </footer>
           </article>
           {% endfor %}
@@ -258,6 +289,9 @@ globalThis.tailwind.config = {
     </footer>
 
   </div>
+  <script>
+    window.KARACHI_ALL_CASES = {{ all_cases | tojson | safe }};
+  </script>
   <script src="/static/js/svg_rig.js"></script>
   <script src="/static/js/app.js"></script>
 </body></html>

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,7 +17,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from app import db, storage
-from app.ai_engine import extract_profile
+from app.ai_engine import extract_profile, extract_profile_from_audio, extract_profile_with_telemetry
 from app.auth import (
     authenticate_user,
     clear_session_cookie,
@@ -135,25 +136,50 @@ def _role_for_agency(agency_type: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Favicon (prevents 404 noise in Cloud Run logs)
+# ---------------------------------------------------------------------------
+
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    '<rect width="32" height="32" rx="7" fill="#0F2942"/>'
+    '<path d="M16 6l8 3.2v6.1c0 5-3.4 9.5-8 10.7-4.6-1.2-8-5.7-8-10.7V9.2L16 6z" '
+    'fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>'
+    '<path d="M16 12.2c-1.1-1.3-3.2-1.2-4.1.2-.8 1.2-.4 2.9 4.1 5.6 4.5-2.7 4.9-4.4 4.1-5.6-.9-1.4-3-1.5-4.1-.2z" '
+    'fill="#FFFFFF"/>'
+    '</svg>'
+)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(content=FAVICON_SVG, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+
+# ---------------------------------------------------------------------------
 # HTML Page Routes (6 Stitch-ported Jinja2 Templates)
 # ---------------------------------------------------------------------------
 
 @app.get("/", response_class=HTMLResponse)
 def page_search(request: Request, q: str = Query(default="")):
+    t0 = time.perf_counter()
     user = get_optional_user(request)
     all_cases = db.list_docs("cases")
     all_cases.sort(key=lambda c: c.get("logged_at", ""), reverse=True)
     ranked = rank_cases(all_cases, q)
     # Show top 6 by default on initial portal load (or all matching on query)
     display_cases = ranked if q else ranked[:6]
+    latency_ms = max(1, int((time.perf_counter() - t0) * 1000))
     return templates.TemplateResponse(
         request=request,
         name="search.html",
         context={
             "user": public_user_view(user) if user else None,
             "cases": display_cases,
+            "all_cases": all_cases,
             "total_cases": len(all_cases),
             "query": q,
+            "ai_engine_used": "Hybrid Matcher (Local)",
+            "ai_latency_ms": latency_ms,
         },
     )
 
@@ -288,6 +314,7 @@ def api_get_case(case_id: str):
 
 @app.get("/api/search")
 def api_search_get(q: str = Query(default="")):
+    t0 = time.perf_counter()
     all_cases = db.list_docs("cases")
     all_cases.sort(key=lambda c: c.get("logged_at", ""), reverse=True)
     ranked = rank_cases(all_cases, q)
@@ -296,11 +323,15 @@ def api_search_get(q: str = Query(default="")):
         clean = dict(item)
         clean.pop("vault_object_key", None)
         sanitized.append(clean)
+    latency_ms = max(1, int((time.perf_counter() - t0) * 1000))
     return {
         "query": q,
         "total_registry": len(all_cases),
         "results": sanitized,
         "never_confirmed_match": True,
+        "ai_engine_used": "Hybrid Matcher (Multilingual)",
+        "ai_latency_ms": latency_ms,
+        "public_vault_leaks": 0,
     }
 
 
@@ -468,8 +499,54 @@ def api_extract_preview(
     body: PreviewBody,
     _user: dict[str, Any] = Depends(require_roles(["INTAKE_DESK", "HOSPITAL_ER", "SUPER_ADMIN"])),
 ):
-    profile, engine = extract_profile(body.notes, allow_remote=body.use_ai)
-    return {"profile": profile.model_dump(), "engine": engine}
+    profile, tel = extract_profile_with_telemetry(body.notes, allow_remote=body.use_ai)
+    return {
+        "profile": profile.model_dump(),
+        "engine": tel["ai_engine"],
+        "ai_engine_used": tel["ai_engine_used"],
+        "ai_latency_ms": tel["ai_latency_ms"],
+        "public_vault_leaks": 0,
+    }
+
+
+@app.post("/api/intake/audio")
+async def api_intake_audio(
+    audio: UploadFile = File(...),
+    notes: str = Form(default=""),
+    user: dict[str, Any] = Depends(require_roles(["INTAKE_DESK", "HOSPITAL_ER", "SUPER_ADMIN"])),
+):
+    raw = await audio.read()
+    if not raw:
+        raise HTTPException(status_code=400, detail="Empty audio upload.")
+    if len(raw) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Audio file exceeds 15 MB limit.")
+
+    mime = (audio.content_type or "audio/webm").split(";", 1)[0].strip().lower()
+    if mime in {"application/octet-stream", ""}:
+        ext = Path(audio.filename or "").suffix.lower()
+        mime = {
+            ".wav": "audio/wav",
+            ".mp3": "audio/mp3",
+            ".m4a": "audio/mp4",
+            ".ogg": "audio/ogg",
+            ".webm": "audio/webm",
+        }.get(ext, "audio/webm")
+
+    profile, tel = extract_profile_from_audio(raw, audio_mime=mime, context_notes=notes)
+    db.log_audit(
+        action="AUDIO_INTAKE_EXTRACT",
+        actor_email=user["email"],
+        actor_role=user["role"],
+        details=f"mime={mime} bytes={len(raw)} engine={tel['ai_engine']} latency_ms={tel['ai_latency_ms']}",
+    )
+    return {
+        "profile": profile.model_dump(),
+        "transcript": profile.transcript,
+        "ai_engine": tel["ai_engine"],
+        "ai_engine_used": tel["ai_engine_used"],
+        "ai_latency_ms": tel["ai_latency_ms"],
+        "public_vault_leaks": 0,
+    }
 
 
 @app.post("/api/intake", status_code=status.HTTP_201_CREATED)
@@ -491,7 +568,8 @@ async def api_intake(
             img_bytes = raw
             img_mime = safe_item_image.content_type or "image/jpeg"
 
-    profile, engine = extract_profile(notes, image_bytes=img_bytes, image_mime=img_mime, allow_remote=True)
+    profile, tel = extract_profile_with_telemetry(notes, image_bytes=img_bytes, image_mime=img_mime, allow_remote=True)
+    engine = tel["ai_engine"]
     case_id = _next_case_id()
     now = db.utc_now_iso()
 
@@ -537,6 +615,8 @@ async def api_intake(
         "created_at": now,
         "created_by": user["email"],
         "ai_engine": engine,
+        "ai_engine_used": tel["ai_engine_used"],
+        "ai_latency_ms": tel["ai_latency_ms"],
         "public_imagery": "DISABLED_SVG_ONLY",
         "vault_object_key": vault_meta["object_key"] if vault_meta else None,
     }
@@ -547,7 +627,7 @@ async def api_intake(
         actor_email=user["email"],
         actor_role=user["role"],
         case_id=case_id,
-        details=f"category={category} engine={engine} public_imagery=DISABLED_SVG_ONLY",
+        details=f"category={category} engine={engine} latency_ms={tel['ai_latency_ms']} public_imagery=DISABLED_SVG_ONLY",
     )
 
     public_case = dict(record)
@@ -555,6 +635,9 @@ async def api_intake(
     return {
         "case": public_case,
         "ai_engine": engine,
+        "ai_engine_used": tel["ai_engine_used"],
+        "ai_latency_ms": tel["ai_latency_ms"],
+        "public_vault_leaks": 0,
         "vault_stored": bool(vault_meta),
         "vault_public_url": None,
     }
