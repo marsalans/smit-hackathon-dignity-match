@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Public Family Search Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-muted': '#E2E8F0',
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'accent': '#0D9488',
+        'accent-dark': '#0F766E',
+        'on-accent-dark': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#003732',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6E3900',
+        'verified': '#059669',
+        'verified-container': '#D1FAE5',
+        'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A',
+        'restricted-container': '#FFEDEA',
+        'on-restricted-container': '#690005',
+        'on-surface': '#0F2942',
+        'on-surface-variant': '#43474D',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F',
+        'swatch-white': '#F8FAFC',
+        'swatch-beige': '#D6C7B2',
+        'swatch-olive': '#4D5D3C',
+        'swatch-maroon': '#7F1D1D',
+        'swatch-charcoal': '#334155',
+        'swatch-sky': '#38BDF8',
+        'swatch-mustard': '#CA8A04',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-lg': ['18px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">DignityMatch KHI</span>
+          </a>
+          <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="#" class="font-label text-label-lg text-accent-dark border-b-2 border-accent-dark pb-gutter-xs" data-design-text-token="label-lg">Family Search</a>
+          <a href="../partner-enroll/PartnerEnrollment.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Partner Enrollment</a>
+          <a href="../staff-login/StaffPortalLogin.html" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Staff Login</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Reassuring Hero Banner + Bilingual Search Box -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="max-w-3xl flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs text-accent-dark">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Karachi Inter-Agency Humanitarian Registry</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+            Search across Karachi shelters, hospitals, and welfare desks without distressing imagery.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Connected with Edhi Foundation, Chhipa Welfare, JPMC, Civil Hospital, CPLC, NADRA, and Sindh Forensic DNA Lab (SFDL). All public profiles use neutral clinical silhouettes.
+          </p>
+        </div>
+
+        <!-- Bilingual Search Bar -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <label for="bilingual-search" class="font-label text-label-md text-primary" data-design-text-token="label-md">
+              Describe clothing, Karachi area, or physical traits (English, Roman Urdu, or اردو)
+            </label>
+            <button id="whatsapp-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:bg-accent-container hover:text-on-accent-container transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">content_paste</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Paste WhatsApp Forward</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-gutter-sm">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined text-outline absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+              <input id="bilingual-search" type="search" placeholder="e.g. Navy shalwar kameez, Saddar, silver watch — یا اردو میں لکھیں" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded-md pl-12 pr-14 py-gutter-md font-body text-body-lg focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              <button id="voice-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voice search in Urdu or English" title="Voice search (Urdu / English)" class="absolute right-3 inline-flex items-center justify-center w-10 h-10 bg-surface text-primary rounded-full border border-outline-variant hover:bg-accent-container hover:text-on-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+              </button>
+            </div>
+
+            <button id="search-submit-btn" data-component-id="button-primary-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-accent-dark text-on-accent-dark px-gutter-xl py-gutter-md rounded border border-accent-dark hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Search Registry</span>
+            </button>
+          </div>
+
+          <!-- WhatsApp Forward Paste Area (hidden by default) -->
+          <div id="whatsapp-paste-box" hidden class="bg-surface-subtle border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Paste forwarded Urdu or Roman Urdu WhatsApp message</span>
+              <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Extracts area, clothing colors, and age automatically</span>
+            </div>
+            <textarea id="whatsapp-textarea" rows="3" placeholder="Paste WhatsApp forward text here (e.g. &#39;Walid sahab subah 8 baje Gulshan Block 13D se nikle they, neeli kameez aur kathi chappal pehni thi...&#39;)" class="w-full bg-surface text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus-visible:ring-2 focus-visible:ring-accent focus:outline-none"></textarea>
+          </div>
+
+          <!-- 3 Clickable Karachi Example Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Try Karachi examples:</span>
+            <button type="button" data-query="Saddar navy shalwar kameez silver watch" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Saddar • Navy Shalwar Kameez</span>
+            </button>
+            <button type="button" data-query="سفید قمیض نارتھ ناظم آباد" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+              <span class="font-urdu text-urdu-md leading-none" dir="rtl" data-design-text-token="urdu-md">سفید قمیض • نارتھ ناظم آباد</span>
+            </button>
+            <button type="button" data-query="JPMC ER left forearm scar beige kurta" class="example-pill inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-xs rounded-full border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">JPMC ER • Left Forearm Scar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ranked Non-Graphic Candidate Cards -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Ranked Non-Graphic Candidate Profiles</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Showing 6 active Karachi intake records sorted by trait alignment
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Updated 14 mins ago</span>
+          </div>
+        </div>
+
+        <div id="candidate-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: DM-KHI-1042 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1042 Saddar Empress Market JPMC navy shalwar kameez silver watch left forearm scar" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1042</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded-full border border-verified font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                  <span>High Match</span>
+                </span>
+              </header>
+
+              <!-- Compact Vector Silhouette + Swatches -->
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing navy kameez and charcoal trousers">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 72 L52 72 L50 48 L48 76 L32 76 L30 48 L28 72 L20 72 Z" fill="#1E3A5F" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M32 76 L48 76 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#334155" stroke="#0F2942" stroke-width="1.5"></path>
+                  <circle cx="23" cy="58" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1"></circle>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Saddar Empress Market</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-navy border border-outline" title="Navy Kameez"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-charcoal border border-outline" title="Charcoal Shalwar"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Matched vs Unconfirmed Tags -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Navy Kameez</span>
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Forearm Scar</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: NADRA Biometric</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">JPMC Ward 2</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+          <!-- Card 2: DM-KHI-1039 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1039 North Nazimabad Block H Edhi سفید قمیض white kurta olive vest" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1039</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded-full border border-verified font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                  <span>High Match</span>
+                </span>
+              </header>
+
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing white kameez and olive waistcoat">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 72 L52 72 L50 48 L48 76 L32 76 L30 48 L28 72 L20 72 Z" fill="#F8FAFC" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M31 32 L49 32 L48 62 L32 62 Z" fill="#4D5D3C" stroke="#0F2942" stroke-width="1.2"></path>
+                  <path d="M32 76 L48 76 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#F8FAFC" stroke="#0F2942" stroke-width="1.5"></path>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">North Nazimabad Blk H</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-white border border-outline" title="White Kameez"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-olive border border-outline" title="Olive Waistcoat"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: White Kameez</span>
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Age 60–65</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: Family Ring</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">Edhi Sohrab Goth</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+          <!-- Card 3: DM-KHI-1034 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1034 Korangi Crossing Chhipa beige kurta maroon shawl" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1034</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full border border-warning font-label text-label-sm" data-design-text-token="label-sm">Medium Match</span>
+              </header>
+
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing beige kurta and maroon shawl">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 72 L52 72 L50 48 L48 76 L32 76 L30 48 L28 72 L20 72 Z" fill="#D6C7B2" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M24 32 L40 46 L56 32 L52 44 L40 54 L28 44 Z" fill="#7F1D1D" stroke="#0F2942" stroke-width="1"></path>
+                  <path d="M32 76 L48 76 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#D6C7B2" stroke="#0F2942" stroke-width="1.5"></path>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Korangi Crossing</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-beige border border-outline" title="Beige Kurta"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-maroon border border-outline" title="Maroon Shawl"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Beige Kurta</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: Dialect (Sindhi)</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">Chhipa Head Office</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+          <!-- Card 4: DM-KHI-1028 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1028 Civil Hospital Lyari sky blue shirt charcoal trousers" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1028</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full border border-warning font-label text-label-sm" data-design-text-token="label-sm">Medium Match</span>
+              </header>
+
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing sky blue shirt and charcoal trousers">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 66 L52 66 L50 48 L48 70 L32 70 L30 48 L28 66 L20 66 Z" fill="#38BDF8" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M32 70 L48 70 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#334155" stroke="#0F2942" stroke-width="1.5"></path>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Lyari Chakiwara</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-sky border border-outline" title="Sky Blue Shirt"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-charcoal border border-outline" title="Charcoal Trousers"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Sky Shirt</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: SFDL Sample</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">Civil Hospital ER</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+          <!-- Card 5: DM-KHI-1019 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1019 Gulshan Iqbal Block 13D Edhi mustard sweater navy trousers" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1019</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Low Match</span>
+              </header>
+
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing mustard sweater and navy trousers">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 66 L52 66 L50 48 L48 70 L32 70 L30 48 L28 66 L20 66 Z" fill="#CA8A04" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M32 70 L48 70 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#1E3A5F" stroke="#0F2942" stroke-width="1.5"></path>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Gulshan-e-Iqbal 13D</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-mustard border border-outline" title="Mustard Sweater"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-navy border border-outline" title="Navy Trousers"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: Karachi East</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: Clothing Color</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">Edhi Gulshan</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+          <!-- Card 6: DM-KHI-1011 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-search-text="DM-KHI-1011 Clifton Teen Talwar JPMC olive kameez white shalwar" class="candidate-card bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-primary bg-surface-subtle px-gutter-sm py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">DM-KHI-1011</span>
+                <span class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Low Match</span>
+              </header>
+
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+                <svg viewBox="0 0 80 120" class="w-16 h-24 shrink-0" aria-label="Non-graphic silhouette wearing olive kameez and white shalwar">
+                  <circle cx="40" cy="18" r="10" fill="#CBD5E1" stroke="#0F2942" stroke-width="1.5"></circle>
+                  <path d="M24 34 C24 30 56 30 56 34 L60 72 L52 72 L50 48 L48 76 L32 76 L30 48 L28 72 L20 72 Z" fill="#4D5D3C" stroke="#0F2942" stroke-width="1.5"></path>
+                  <path d="M32 76 L48 76 L50 112 L42 112 L40 88 L38 112 L30 112 Z" fill="#F8FAFC" stroke="#0F2942" stroke-width="1.5"></path>
+                </svg>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-outline block" data-design-text-token="label-sm">Area Found</span>
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Clifton Teen Talwar</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing:</span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-olive border border-outline" title="Olive Kameez"></span>
+                    <span class="w-4 h-4 rounded-full bg-swatch-white border border-outline" title="White Shalwar"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Matched: South District</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">Unconfirmed: Dental Record</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm" data-design-text-token="label-sm">Chhipa Clifton</span>
+              <a href="../case-dossier/NonGraphicCaseDossier.html" class="font-label text-label-md text-accent-dark hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">View Dossier →</a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">
+          DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL
+        </p>
+        <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+          24/7 Helpline: 1102 (CPLC Karachi)
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('bilingual-search');
+    const whatsappToggle = document.getElementById('whatsapp-toggle');
+    const whatsappBox = document.getElementById('whatsapp-paste-box');
+    const examplePills = document.querySelectorAll('.example-pill');
+    const cards = document.querySelectorAll('.candidate-card');
+
+    whatsappToggle.addEventListener('click', () => {
+      const isExpanded = whatsappToggle.getAttribute('aria-pressed') === 'true';
+      whatsappToggle.setAttribute('aria-pressed', String(!isExpanded));
+      whatsappBox.hidden = isExpanded;
+    });
+
+    examplePills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        searchInput.value = pill.dataset.query;
+        searchInput.focus();
+      });
+    });
+
+    document.getElementById('voice-btn').addEventListener('click', () => {
+      searchInput.value = 'Saddar Empress Market navy shalwar kameez';
+    });
+  </script>
+
+
+</body></html>

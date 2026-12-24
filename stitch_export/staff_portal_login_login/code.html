@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Staff Portal Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-muted': '#E2E8F0',
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'accent': '#0D9488',
+        'accent-dark': '#0F766E',
+        'on-accent-dark': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#003732',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6E3900',
+        'verified': '#059669',
+        'verified-container': '#D1FAE5',
+        'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A',
+        'restricted-container': '#FFEDEA',
+        'on-restricted-container': '#690005',
+        'on-surface': '#0F2942',
+        'on-surface-variant': '#43474D',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F',
+        'swatch-white': '#F8FAFC',
+        'swatch-beige': '#D6C7B2',
+        'swatch-olive': '#4D5D3C',
+        'swatch-maroon': '#7F1D1D',
+        'swatch-charcoal': '#334155',
+        'swatch-sky': '#38BDF8',
+        'swatch-mustard': '#CA8A04',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-lg': ['18px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">DignityMatch KHI</span>
+          </a>
+          <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Family Search</a>
+          <a href="../partner-enroll/PartnerEnrollment.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Partner Enrollment</a>
+          <a href="#" class="inline-flex items-center gap-gutter-xs bg-accent-dark text-on-accent-dark px-gutter-md py-gutter-sm rounded font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Staff Login</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-section flex flex-col justify-center gap-gutter-xl">
+
+      <!-- Clean Split Card for Authorized Agency Staff -->
+      <div class="bg-surface border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+        <!-- Left Panel: Institutional Authority -->
+        <div class="md:col-span-5 bg-primary text-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs bg-on-primary-container text-on-primary px-gutter-sm py-gutter-xs rounded-full w-fit font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+              <span>Authorized Agency Portal</span>
+            </span>
+            <h1 class="font-headline text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">Karachi Partner Staff Sign-In</h1>
+            <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">
+              Restricted to verified officers from Edhi, Chhipa, JPMC, Civil Hospital, CPLC, NADRA, and Sindh Forensic DNA Lab (SFDL).
+            </p>
+          </div>
+
+          <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Zero-Leak Audit Active</span>
+            <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+              All sessions, case publications, and encrypted vault accesses are logged with immutable timestamps.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="md:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Sign in to your desk</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Use your approved institutional email and password</p>
+          </div>
+
+          <form id="staff-login-form" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Official Agency Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="login-email" type="email" required placeholder="officer@cplc-karachi.org.pk" inputmode="email" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Password</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none" aria-hidden="true">key</span>
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••••••" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </div>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md rounded border border-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer mt-gutter-xs">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Staff Desk</span>
+            </button>
+          </form>
+
+          <div id="login-status" hidden class="bg-verified-container border border-verified rounded p-gutter-md flex items-center justify-between gap-gutter-sm text-on-verified-container">
+            <span id="login-status-text" class="font-body text-body-sm" data-design-text-token="body-sm">Authenticated.</span>
+            <a href="../staff-intake/StaffIntakeDesk.html" class="font-label text-label-sm underline" data-design-text-token="label-sm">Open Intake Desk →</a>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            New partner organization? <a href="../partner-enroll/PartnerEnrollment.html" class="text-accent-dark font-label hover:underline">Apply for operator enrollment</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Discrete Judge Quick-Demo Credentials Box -->
+      <section class="bg-surface-subtle border border-outline-variant rounded-md p-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Judge Quick-Demo Credentials</span>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1-click sign-in for evaluation across Karachi partner roles</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-email="admin@cplc-karachi.org.pk" data-role="CPLC Super Admin" class="demo-signin inline-flex items-center gap-gutter-xs bg-surface text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">CPLC Super Admin</span>
+          </button>
+          <button type="button" data-email="intake.sohrab@edhi.org.pk" data-role="Edhi Intake Officer" class="demo-signin inline-flex items-center gap-gutter-xs bg-surface text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">support_agent</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Edhi Intake Officer</span>
+          </button>
+          <button type="button" data-email="forensics@sfdl.sindh.gov.pk" data-role="SFDL Forensic Officer" class="demo-signin inline-flex items-center gap-gutter-xs bg-surface text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant hover:border-accent hover:bg-accent-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">biotech</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">SFDL Forensic Officer</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">
+          DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL
+        </p>
+        <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+          24/7 Helpline: 1102 (CPLC Karachi)
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('login-email');
+    const passInput = document.getElementById('login-password');
+    const statusBox = document.getElementById('login-status');
+    const statusText = document.getElementById('login-status-text');
+
+    document.querySelectorAll('.demo-signin').forEach(btn => {
+      btn.addEventListener('click', () => {
+        emailInput.value = btn.dataset.email;
+        passInput.value = 'DemoAuth#2026';
+        statusText.textContent = `Signed in as ${btn.dataset.role} (${btn.dataset.email})`;
+        statusBox.hidden = false;
+      });
+    });
+
+    document.getElementById('staff-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      statusText.textContent = `Signed in as ${emailInput.value}`;
+      statusBox.hidden = false;
+    });
+  </script>
+
+
+</body></html>

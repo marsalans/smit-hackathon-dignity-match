@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Verification &amp; Governance Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-muted': '#E2E8F0',
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'accent': '#0D9488',
+        'accent-dark': '#0F766E',
+        'on-accent-dark': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#003732',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6E3900',
+        'verified': '#059669',
+        'verified-container': '#D1FAE5',
+        'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A',
+        'restricted-container': '#FFEDEA',
+        'on-restricted-container': '#690005',
+        'on-surface': '#0F2942',
+        'on-surface-variant': '#43474D',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F',
+        'swatch-white': '#F8FAFC',
+        'swatch-beige': '#D6C7B2',
+        'swatch-olive': '#4D5D3C',
+        'swatch-maroon': '#7F1D1D',
+        'swatch-charcoal': '#334155',
+        'swatch-sky': '#38BDF8',
+        'swatch-mustard': '#CA8A04',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-lg': ['18px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Staff Shell) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">DignityMatch KHI</span>
+          </a>
+          <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Staff navigation" class="flex items-center gap-gutter-lg">
+          <a href="../staff-intake/StaffIntakeDesk.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Intake Desk</a>
+          <a href="#" class="font-label text-label-lg text-accent-dark border-b-2 border-accent-dark pb-gutter-xs" data-design-text-token="label-lg">Verification Queue</a>
+          <a href="../staff-login/StaffPortalLogin.html" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change" data-design-text-token="label-md">
+            <span>CPLC Admin • Sign Out</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Command Center Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Verification &amp; Governance Queue</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Inter-agency command center for family verification tickets, NADRA/SFDL updates, partner approvals, and zero-leak audits.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-md py-gutter-xs rounded-full border border-verified font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+          <span>0 Public Vault Exposures</span>
+        </span>
+      </div>
+
+      <!-- Tabbed Command Center -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Governance queue sections" class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant mb-gutter-lg">
+          <button role="tab" id="tab-tickets" aria-selected="true" aria-controls="panel-tickets" tabindex="0" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-accent-dark text-primary font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">1. Family Verification Tickets</span>
+          </button>
+          <button role="tab" id="tab-biometric" aria-selected="false" aria-controls="panel-biometric" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">2. Biometric &amp; DNA Updater</span>
+          </button>
+          <button role="tab" id="tab-approvals" aria-selected="false" aria-controls="panel-approvals" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">3. Partner Org Approvals</span>
+          </button>
+          <button role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">4. Zero-Leak Privacy Audit Log</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Incoming Family Verification Tickets -->
+        <div role="tabpanel" id="panel-tickets" aria-labelledby="tab-tickets" tabindex="0" class="queue-panel">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary"><span data-design-text-token="label-md">Case ID</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary"><span data-design-text-token="label-md">Family Callback</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary"><span data-design-text-token="label-md">Private Confirming Detail</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary"><span data-design-text-token="label-md">Desk Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">DM-KHI-1042</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Tariq Siddiqui • 0300-2148891</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">&#34;Seiko 5 silver watch, cracked glass at 4 o&#39;clock&#34;</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="Status for DM-KHI-1042" class="bg-warning-container text-on-warning-container border border-warning rounded px-gutter-sm py-gutter-xs font-label text-label-sm">
+                      <option selected>Pending</option>
+                      <option>Desk Contacted</option>
+                      <option>Reunited</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">DM-KHI-1039</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Amina Raza • 0321-8910442</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">&#34;Inside pocket of olive waistcoat has tailor tag &#39;Al-Noor&#39;&#34;</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="Status for DM-KHI-1039" class="bg-primary-container text-on-primary-container border border-outline-variant rounded px-gutter-sm py-gutter-xs font-label text-label-sm">
+                      <option>Pending</option>
+                      <option selected>Desk Contacted</option>
+                      <option>Reunited</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">DM-KHI-1031</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Bilal Sheikh • 0333-4410921</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">&#34;Birthmark behind right ear, grey Peshawari chappal&#34;</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select aria-label="Status for DM-KHI-1031" class="bg-verified-container text-on-verified-container border border-verified rounded px-gutter-sm py-gutter-xs font-label text-label-sm">
+                      <option>Pending</option>
+                      <option>Desk Contacted</option>
+                      <option selected>Reunited</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Biometric & DNA Status Updater -->
+        <div role="tabpanel" id="panel-biometric" aria-labelledby="tab-biometric" tabindex="0" hidden class="queue-panel">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Case ID</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">NADRA Biometric Flag</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">SFDL DNA Sample Code</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">DM-KHI-1042</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-sm">
+                      <option selected>Pending Match</option>
+                      <option>NADRA Verified</option>
+                      <option>No Print Quality</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <input type="text" value="DNA-KHI-8841" class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="bg-accent-dark text-on-accent-dark px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Save Update</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">DM-KHI-1028</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-sm">
+                      <option>Pending Match</option>
+                      <option selected>NADRA Verified</option>
+                      <option>No Print Quality</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <input type="text" value="DNA-KHI-8836" class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="bg-accent-dark text-on-accent-dark px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Save Update</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Partner Org Approvals -->
+        <div role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" tabindex="0" hidden class="queue-panel">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Organization &amp; Branch</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Operator &amp; Badge ID</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-primary">Chhipa Welfare • FTC Branch</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant">Dr. Kamran Qureshi (KHI-CHH-4418)</td>
+                  <td class="px-gutter-md py-gutter-md"><span class="bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm">PENDING_APPROVAL</span></td>
+                  <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-sm">
+                    <button type="button" class="bg-verified text-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Approve</button>
+                    <button type="button" class="bg-restricted-container text-on-restricted-container border border-restricted px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-primary">Abbasi Shaheed Hospital • ER</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant">Dr. Sana Javed (KHI-ASH-1904)</td>
+                  <td class="px-gutter-md py-gutter-md"><span class="bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm">PENDING_APPROVAL</span></td>
+                  <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-sm">
+                    <button type="button" class="bg-verified text-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Approve</button>
+                    <button type="button" class="bg-restricted-container text-on-restricted-container border border-restricted px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Reject</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Live Zero-Leak Privacy Audit Log -->
+        <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" tabindex="0" hidden class="queue-panel">
+          <div class="bg-primary text-on-primary rounded-md p-gutter-lg font-mono text-mono-sm flex flex-col gap-gutter-sm overflow-x-auto">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-outline">
+              <span>LIVE ZERO-LEAK PRIVACY AUDIT LEDGER</span>
+              <span class="text-verified-container">PUBLIC VAULT EXPOSURES: 0</span>
+            </div>
+            <p>[2026-12-24T13:02:11Z] AUTH_LOGIN       operator=admin@cplc-karachi.org.pk role=CPLC_ADMIN status=OK</p>
+            <p>[2026-12-24T12:58:44Z] VAULT_UPLOAD     case=DM-KHI-1042 bucket=gcs-khi-vault-enc public_url=NONE</p>
+            <p>[2026-12-24T12:51:09Z] SFDL_SAMPLE_LINK case=DM-KHI-1042 sample_id=DNA-KHI-8841 officer=forensics@sfdl.sindh.gov.pk</p>
+            <p>[2026-12-24T12:40:19Z] ORG_APPROVAL     org=&#34;JPMC Ward 2&#34; verified_by=CPLC_ADMIN status=ACTIVE</p>
+            <p>[2026-12-24T12:33:02Z] PUBLIC_RENDER    case=DM-KHI-1042 mode=SVG_SILHOUETTE_ONLY graphic_assets=0</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">
+          DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL
+        </p>
+        <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+          24/7 Helpline: 1102 (CPLC Karachi)
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.queue-tab');
+    const panels = document.querySelectorAll('.queue-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.className = 'queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer';
+        });
+        panels.forEach(p => { p.hidden = true; });
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.className = 'queue-tab px-gutter-md py-gutter-sm border-b-2 border-accent-dark text-primary font-label text-label-lg cursor-pointer';
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
+      });
+    });
+  </script>
+
+
+</body></html>

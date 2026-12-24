@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Case Dossier DM-KHI-1042</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-muted': '#E2E8F0',
+        'primary': '#0F2942',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#011D35',
+        'accent': '#0D9488',
+        'accent-dark': '#0F766E',
+        'on-accent-dark': '#FFFFFF',
+        'accent-container': '#CCFBF1',
+        'on-accent-container': '#003732',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6E3900',
+        'verified': '#059669',
+        'verified-container': '#D1FAE5',
+        'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A',
+        'restricted-container': '#FFEDEA',
+        'on-restricted-container': '#690005',
+        'on-surface': '#0F2942',
+        'on-surface-variant': '#43474D',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F',
+        'swatch-white': '#F8FAFC',
+        'swatch-beige': '#D6C7B2',
+        'swatch-olive': '#4D5D3C',
+        'swatch-maroon': '#7F1D1D',
+        'swatch-charcoal': '#334155',
+        'swatch-sky': '#38BDF8',
+        'swatch-mustard': '#CA8A04',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-lg': ['18px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">DignityMatch KHI</span>
+          </a>
+          <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Family Search</a>
+          <a href="../partner-enroll/PartnerEnrollment.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Partner Enrollment</a>
+          <a href="../staff-login/StaffPortalLogin.html" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Staff Login</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb & Case Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../family-search/PublicFamilySearchPortal.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-accent-dark hover:text-primary" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Family Search</span>
+          </a>
+          <span class="text-outline">/</span>
+          <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">DM-KHI-1042</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-md py-gutter-xs rounded-full border border-verified font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span>High Confidence Match (89%)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Split Two-Column Dossier -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Clinical SVG Silhouette + Interactive Amber Pins -->
+        <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Non-Graphic Physical Map</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Select an amber pin to inspect recorded marks or items</p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-subtle px-gutter-sm py-gutter-xs rounded" data-design-text-token="mono-sm">SVG-SAFE</span>
+          </div>
+
+          <!-- Large Neutral Clinical Human Silhouette -->
+          <div class="bg-canvas border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center relative">
+            <svg viewBox="0 0 220 340" class="w-full max-w-xs h-auto" role="img" aria-label="Neutral clinical human silhouette with navy kameez, charcoal trousers, and interactive amber body-zone pins">
+              <!-- Subtle clinical grid lines -->
+              <line x1="20" y1="60" x2="200" y2="60" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="150" x2="200" y2="150" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="240" x2="200" y2="240" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+
+              <!-- Head & Neck -->
+              <circle cx="110" cy="42" r="22" fill="#E2E8F0" stroke="#0F2942" stroke-width="2"></circle>
+              <rect x="102" y="64" width="16" height="14" fill="#E2E8F0" stroke="#0F2942" stroke-width="1.5"></rect>
+
+              <!-- Navy Kameez (Torso & Sleeves) -->
+              <path d="M72 80 C72 74 148 74 148 80 L172 152 L152 158 L138 112 L138 204 L82 204 L82 112 L68 158 L48 152 Z" fill="#1E3A5F" stroke="#0F2942" stroke-width="2"></path>
+              <!-- Collar detail -->
+              <path d="M98 76 L110 92 L122 76" fill="none" stroke="#F8FAFC" stroke-width="2"></path>
+
+              <!-- Lower Arms & Hands -->
+              <path d="M48 152 L38 192 L52 196 L64 158 Z" fill="#E2E8F0" stroke="#0F2942" stroke-width="1.8"></path>
+              <path d="M172 152 L182 192 L168 196 L156 158 Z" fill="#E2E8F0" stroke="#0F2942" stroke-width="1.8"></path>
+
+              <!-- Charcoal Shalwar / Trousers -->
+              <path d="M82 204 L138 204 L144 316 L118 316 L110 238 L102 316 L76 316 Z" fill="#334155" stroke="#0F2942" stroke-width="2"></path>
+
+              <!-- Interactive Pin 1: Scar on Left Forearm (viewer's right, anatomical left) -->
+              <g id="pin-forearm" class="cursor-pointer" tabindex="0" role="button" aria-label="Pin 1: Healed scar on left forearm">
+                <circle cx="166" cy="166" r="11" fill="#FEF3C7" stroke="#B36205" stroke-width="2"></circle>
+                <circle cx="166" cy="166" r="5" fill="#B36205"></circle>
+                <text x="166" y="148" text-anchor="middle" fill="#0F2942" font-size="11" font-family="Inter" font-weight="700">1</text>
+              </g>
+
+              <!-- Interactive Pin 2: Silver Watch on Left Wrist -->
+              <g id="pin-wrist" class="cursor-pointer" tabindex="0" role="button" aria-label="Pin 2: Silver analog watch on left wrist">
+                <circle cx="175" cy="186" r="11" fill="#FEF3C7" stroke="#B36205" stroke-width="2"></circle>
+                <circle cx="175" cy="186" r="5" fill="#B36205"></circle>
+                <text x="194" y="190" text-anchor="start" fill="#0F2942" font-size="11" font-family="Inter" font-weight="700">2</text>
+              </g>
+            </svg>
+
+            <!-- Active Pin Detail Readout -->
+            <div id="pin-readout" class="w-full mt-gutter-md bg-warning-container border border-warning rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">push_pin</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="pin-title" class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Zone 1 — Left Forearm</span>
+                <p id="pin-desc" class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">Old healed linear scar (~4 cm) on outer left forearm, documented by JPMC intake physician.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Safe Share Poster Button -->
+          <button id="poster-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary px-gutter-md py-gutter-md rounded border border-outline-variant hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">share</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Safe Share Poster</span>
+          </button>
+
+          <div id="poster-status" hidden class="bg-verified-container border border-verified rounded p-gutter-sm font-body text-body-sm text-on-verified-container">
+            Non-graphic WhatsApp/PDF share card prepared with Case ID DM-KHI-1042 and CPLC 1102 helpline.
+          </div>
+        </section>
+
+        <!-- Right Column: Trait Breakdown, Biometric/DNA Pills, Facility Desk, Verification Form -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Institutional Status Pills & Structured Traits -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Structured Trait Breakdown</h2>
+                <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Logged 2026-12-24 09:40 PKT • Saddar, Karachi</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full border border-warning font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">fingerprint</span>
+                  <span>NADRA Biometric: Pending Match</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded-full border border-verified font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">biotech</span>
+                  <span>SFDL DNA: Sample Stored (#DNA-8841)</span>
+                </span>
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Estimated Age &amp; Build</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs" data-design-text-token="title-md">Adult Male, 55–60 yrs • 5&#39;7&#34; Medium</dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Clothing Layers</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs flex items-center gap-gutter-sm" data-design-text-token="title-md">
+                  <span class="w-4 h-4 rounded-full bg-swatch-navy border border-outline shrink-0"></span>
+                  <span>Navy Kameez, Charcoal Shalwar</span>
+                </dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Personal Items (Non-Graphic)</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs" data-design-text-token="title-md">Silver analog watch (left wrist), black leather chappal</dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Language / Speech</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs" data-design-text-token="title-md">Urdu (Karachi accent), currently resting</dd>
+              </div>
+            </dl>
+
+            <!-- Holding Facility Contact Desk -->
+            <div class="bg-primary-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-primary-container" aria-hidden="true">local_hospital</span>
+                <div>
+                  <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Holding Facility Contact Desk</span>
+                  <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">JPMC Emergency Ward 2 — Welfare Liaison Desk</h3>
+                  <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Rafiqui Shaheed Rd, Karachi Cantonment • Open 24/7</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-primary bg-surface px-gutter-md py-gutter-xs rounded border border-outline-variant" data-design-text-token="mono-md">+92 21 99201300</span>
+            </div>
+          </div>
+
+          <!-- Request Official Desk Verification Form -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Request Official Desk Verification</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Submit one private confirming detail known only to the family. An authorized officer will verify it against the private evidence vault before scheduling a call.
+              </p>
+            </div>
+
+            <form id="verification-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Family Member Full Name</span>
+                <input type="text" required placeholder="e.g. Tariq Mahmood Siddiqui" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Mobile / WhatsApp Number</span>
+                <input type="tel" required placeholder="0300-XXXXXXX" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Relationship to Missing Person</span>
+                <select class="w-full bg-canvas text-on-surface border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+                  <option>Son / Daughter</option>
+                  <option>Spouse</option>
+                  <option>Sibling</option>
+                  <option>Parent</option>
+                  <option>Other Relative / Guardian</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">One Private Confirming Detail</span>
+                <textarea rows="3" required placeholder="e.g. Dial brand on watch, inscription inside ring, or specific pocket item..." class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none"></textarea>
+                <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Encrypted and visible only to the JPMC / CPLC verification officer.</span>
+              </label>
+
+              <div class="md:col-span-2 flex items-center justify-end pt-gutter-sm">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md sm:px-gutter-xl py-gutter-md rounded border border-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">fact_check</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Request Official Desk Verification</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="verify-confirmation" hidden class="bg-verified-container border border-verified rounded p-gutter-md flex items-center gap-gutter-sm text-on-verified-container">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Ticket #VER-4091 logged. JPMC Welfare Desk will contact you within 30 minutes.</span>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">
+          DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL
+        </p>
+        <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+          24/7 Helpline: 1102 (CPLC Karachi)
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const pinTitle = document.getElementById('pin-title');
+    const pinDesc = document.getElementById('pin-desc');
+    document.getElementById('pin-forearm').addEventListener('click', () => {
+      pinTitle.textContent = 'Zone 1 — Left Forearm';
+      pinDesc.textContent = 'Old healed linear scar (~4 cm) on outer left forearm, documented by JPMC intake physician.';
+    });
+    document.getElementById('pin-wrist').addEventListener('click', () => {
+      pinTitle.textContent = 'Zone 2 — Left Wrist';
+      pinDesc.textContent = 'Silver analog wristwatch with stainless steel strap, safely logged in facility custody.';
+    });
+    document.getElementById('poster-btn').addEventListener('click', () => {
+      document.getElementById('poster-status').hidden = false;
+    });
+    document.getElementById('verification-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('verify-confirmation').hidden = false;
+    });
+  </script>
+
+
+</body></html>
