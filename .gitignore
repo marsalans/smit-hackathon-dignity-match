@@ -1,7 +1,10 @@
-﻿.env
+.env
 .venv/
 __pycache__/
 *.pyc
 *credentials*.json
 *service-account*.json
 .DS_Store
+.local_data/
+.local_vault/
+

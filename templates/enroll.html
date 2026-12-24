@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Partner Organization &amp; Operator Enrollment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC', 'surface': '#FFFFFF', 'surface-subtle': '#F1F5F9', 'surface-muted': '#E2E8F0',
+        'primary': '#0F2942', 'on-primary': '#FFFFFF', 'primary-container': '#E9F1FF', 'on-primary-container': '#011D35',
+        'accent': '#0D9488', 'accent-dark': '#0F766E', 'on-accent-dark': '#FFFFFF', 'accent-container': '#CCFBF1', 'on-accent-container': '#003732',
+        'warning': '#B36205', 'warning-container': '#FEF3C7', 'on-warning-container': '#6E3900',
+        'verified': '#059669', 'verified-container': '#D1FAE5', 'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A', 'restricted-container': '#FFEDEA', 'on-restricted-container': '#690005',
+        'on-surface': '#0F2942', 'on-surface-variant': '#43474D', 'outline': '#64748B', 'outline-variant': '#E2E8F0',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary">DignityMatch KHI</span>
+          </a>
+          <span role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="/" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Family Search</a>
+          <a href="/enroll" class="font-label text-label-lg text-accent-dark border-b-2 border-accent-dark pb-gutter-xs">Partner Enrollment</a>
+          <a href="/login" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Staff Login</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-primary">Partner Organization &amp; Operator Enrollment</h1>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Formal institutional onboarding for Karachi welfare centers, hospital emergency rooms, forensic labs, and civil liaison desks.
+        </p>
+      </div>
+
+      <div class="bg-warning-container border border-warning rounded-md p-gutter-md flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">pending_actions</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-warning-container">Mandatory Governance Verification</span>
+          <p class="font-body text-body-sm text-on-warning-container text-balance">
+            All newly enrolled operator accounts enter <span class="font-mono text-mono-sm font-semibold">PENDING_APPROVAL</span> status until institutional credentials and badge IDs are verified by CPLC Admin.
+          </p>
+        </div>
+      </div>
+
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-xl">
+        <form id="enroll-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Organization Name</span>
+            <input name="organization_name" type="text" required placeholder="e.g. Chhipa Welfare Association" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Agency Type</span>
+            <select name="agency_type" required class="w-full bg-canvas text-on-surface border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              <option value="welfare">Edhi / Chhipa Welfare</option>
+              <option value="hospital">Hospital ER (JPMC / Civil / Abbasi)</option>
+              <option value="nadra">NADRA Liaison</option>
+              <option value="sfdl">Sindh Forensic DNA Lab</option>
+              <option value="cplc">CPLC Desk</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Karachi Branch / Facility</span>
+            <input name="branch" type="text" required placeholder="e.g. FTC Shahrah-e-Faisal / Sohrab Goth" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Operator Full Name</span>
+            <input name="operator_name" type="text" required placeholder="e.g. Dr. Kamran Qureshi" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Official Email</span>
+            <input name="email" type="email" required placeholder="k.qureshi@chhipa.org" inputmode="email" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Badge / Registration ID</span>
+            <input name="badge_id" type="text" required placeholder="e.g. KHI-CHH-4418" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs md:col-span-2">
+            <span class="font-label text-label-md text-primary">Account Password</span>
+            <input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+          </label>
+
+          <div class="md:col-span-2 pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-sm text-outline">
+              Already verified? <a href="/login" class="text-accent-dark font-label hover:underline">Sign in here</a>
+            </span>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded border border-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+              <span class="font-label text-label-lg">Submit Partner Enrollment</span>
+            </button>
+          </div>
+
+        </form>
+
+        <div id="enroll-error" hidden class="mt-gutter-lg bg-restricted-container border border-restricted rounded p-gutter-md text-on-restricted-container font-body text-body-sm"></div>
+
+        <div id="enroll-success" hidden class="mt-gutter-lg bg-verified-container border border-verified rounded p-gutter-md flex items-center gap-gutter-sm text-on-verified-container">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-md">Enrollment submitted. Account status is PENDING_APPROVAL awaiting CPLC Admin review.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline">DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL</p>
+        <p class="font-mono text-mono-sm text-outline">24/7 Helpline: 1102 (CPLC Karachi)</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('enroll-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('enroll-error');
+      const okBox = document.getElementById('enroll-success');
+      errBox.hidden = true;
+      okBox.hidden = true;
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      const resp = await fetch('/api/enroll', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        errBox.textContent = data.detail || 'Enrollment failed.';
+        errBox.hidden = false;
+        return;
+      }
+      okBox.hidden = false;
+      e.target.reset();
+    });
+  </script>
+</body></html>

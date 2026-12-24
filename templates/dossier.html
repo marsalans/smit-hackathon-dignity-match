@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Case Dossier {{ case.case_id }}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC', 'surface': '#FFFFFF', 'surface-subtle': '#F1F5F9', 'surface-muted': '#E2E8F0',
+        'primary': '#0F2942', 'on-primary': '#FFFFFF', 'primary-container': '#E9F1FF', 'on-primary-container': '#011D35',
+        'accent': '#0D9488', 'accent-dark': '#0F766E', 'on-accent-dark': '#FFFFFF', 'accent-container': '#CCFBF1', 'on-accent-container': '#003732',
+        'warning': '#B36205', 'warning-container': '#FEF3C7', 'on-warning-container': '#6E3900',
+        'verified': '#059669', 'verified-container': '#D1FAE5', 'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A', 'restricted-container': '#FFEDEA', 'on-restricted-container': '#690005',
+        'on-surface': '#0F2942', 'on-surface-variant': '#43474D', 'outline': '#64748B', 'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F', 'swatch-white': '#F8FAFC', 'swatch-beige': '#D6C7B2', 'swatch-olive': '#4D5D3C',
+        'swatch-maroon': '#7F1D1D', 'swatch-charcoal': '#334155', 'swatch-sky': '#38BDF8', 'swatch-mustard': '#CA8A04',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'], 'headline': ['"Inter"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'],
+        'urdu': ['"Noto Nastaliq Urdu"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-lg': ['18px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'urdu-md': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'state-change': '120ms', 'surface-enter': '200ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media print {
+      header, footer, #verification-form, #poster-btn { display: none !important; }
+      #dm-poster-modal { position: static !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary">DignityMatch KHI</span>
+          </a>
+          <span role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="/" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Family Search</a>
+          <a href="/enroll" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Partner Enrollment</a>
+          <a href="{{ '/desk/intake' if user else '/login' }}" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>{{ 'Staff Desk' if user else 'Staff Login' }}</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb & Case Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-accent-dark hover:text-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Family Search</span>
+          </a>
+          <span class="text-outline">/</span>
+          <span class="font-mono text-mono-md text-primary">{{ case.case_id }}</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-md py-gutter-xs rounded-full border border-verified font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span>{{ case.confidence_band }} Candidate Alignment</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Split Two-Column Dossier -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Parametric SVG Silhouette + Interactive Amber Pins -->
+        <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h1 class="font-headline text-headline-md text-primary">Non-Graphic Physical Map</h1>
+              <p class="font-body text-body-sm text-on-surface-variant">Select an amber pin to inspect recorded marks or items</p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-subtle px-gutter-sm py-gutter-xs rounded">SVG-SAFE</span>
+          </div>
+
+          <div class="bg-canvas border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center relative">
+            <div id="dossier-svg-host" class="w-full flex justify-center"></div>
+
+            <div id="pin-readout" class="w-full mt-gutter-md bg-warning-container border border-warning rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">push_pin</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="pin-title" class="font-label text-label-md text-on-warning-container">
+                  {% if case.body_markers %}
+                    Zone 1 — {{ case.body_markers[0].zone | replace('_', ' ') | title }}
+                  {% else %}
+                    No distinct body-zone marks recorded
+                  {% endif %}
+                </span>
+                <p id="pin-desc" class="font-body text-body-sm text-on-warning-container">
+                  {% if case.body_markers %}
+                    {{ case.body_markers[0].note }}
+                  {% else %}
+                    Verify personal items and clothing summary with the holding facility desk.
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button id="poster-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary px-gutter-md py-gutter-md rounded border border-outline-variant hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-accent-dark" aria-hidden="true">share</span>
+            <span class="font-label text-label-lg">Generate Safe Share Poster</span>
+          </button>
+        </section>
+
+        <!-- Right Column: Trait Breakdown, Biometric/DNA Pills, Facility Desk, Verification Form -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-md text-primary">Structured Trait Breakdown</h2>
+                <p class="font-mono text-mono-sm text-outline">Logged {{ case.logged_at }} • {{ case.area_detail or case.karachi_zone }}, Karachi</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs {% if case.nadra_biometric_status == 'NADRA Verified' %}bg-verified-container text-on-verified-container border-verified{% else %}bg-warning-container text-on-warning-container border-warning{% endif %} px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">fingerprint</span>
+                  <span>NADRA Biometric: {{ case.nadra_biometric_status }}</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs {% if case.sfdl_sample_code %}bg-verified-container text-on-verified-container border-verified{% else %}bg-surface-subtle text-on-surface-variant border-outline-variant{% endif %} px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">biotech</span>
+                  <span>SFDL DNA: {{ case.sfdl_dna_status }}{% if case.sfdl_sample_code %} (#{{ case.sfdl_sample_code }}){% endif %}</span>
+                </span>
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline">Estimated Age &amp; Build</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs">{{ case.gender | title }}, {{ case.age_min }}–{{ case.age_max }} yrs • {{ case.build | title }}</dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline">Clothing Layers</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs flex items-center gap-gutter-sm">
+                  <span class="w-4 h-4 rounded-full border border-outline shrink-0" style="background-color: {{ case.top_color_hex or '#1E3A5F' }};"></span>
+                  <span>{{ case.top_color_name | title }} {{ case.top_garment | title }}, {{ case.bottom_color_name | title }} {{ case.bottom_garment | title }}</span>
+                </dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline">Personal Items (Non-Graphic)</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs">{{ case.items_found | join(', ') if case.items_found else 'Logged at facility desk' }}</dd>
+              </div>
+              <div class="bg-canvas border border-outline-variant rounded p-gutter-md">
+                <dt class="font-label text-label-sm text-outline">Language / Status</dt>
+                <dd class="font-title text-title-md text-primary mt-gutter-xs">{{ case.language_note or case.category }}</dd>
+              </div>
+            </dl>
+
+            {% if case.summary_ur %}
+            <div class="bg-canvas border border-outline-variant rounded p-gutter-md text-right" dir="rtl">
+              <p class="font-urdu text-urdu-md text-primary">{{ case.summary_ur }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Holding Facility Contact Desk -->
+            <div class="bg-primary-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-primary-container" aria-hidden="true">local_hospital</span>
+                <div>
+                  <span class="font-label text-label-sm text-on-primary-container">Holding Facility Contact Desk</span>
+                  <h3 class="font-title text-title-md text-primary">{{ case.facility_name }}</h3>
+                  <p class="font-body text-body-sm text-on-primary-container">{{ case.facility_address }}</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-primary bg-surface px-gutter-md py-gutter-xs rounded border border-outline-variant">{{ case.facility_phone }}</span>
+            </div>
+          </div>
+
+          <!-- Request Official Desk Verification Form -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-headline-md text-primary">Request Official Desk Verification</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Submit one private confirming detail known only to the family. An authorized officer will verify it against the private evidence vault before scheduling a call.
+              </p>
+            </div>
+
+            <form id="verification-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary">Family Member Full Name</span>
+                <input id="vf-name" type="text" required placeholder="e.g. Tariq Mahmood Siddiqui" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary">Mobile / WhatsApp Number</span>
+                <input id="vf-phone" type="tel" required placeholder="0300-XXXXXXX" class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-md text-primary">Relationship to Missing Person</span>
+                <select id="vf-rel" class="w-full bg-canvas text-on-surface border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">
+                  <option>Son / Daughter</option>
+                  <option>Spouse</option>
+                  <option>Sibling</option>
+                  <option>Parent</option>
+                  <option>Other Relative / Guardian</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-md text-primary">One Private Confirming Detail</span>
+                <textarea id="vf-detail" rows="3" required placeholder="e.g. Dial brand on watch, inscription inside ring, or specific pocket item..." class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none"></textarea>
+                <span class="font-body text-body-sm text-outline">Encrypted and visible only to the authorized verification officer.</span>
+              </label>
+
+              <div class="md:col-span-2 flex items-center justify-end pt-gutter-sm">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md sm:px-gutter-xl py-gutter-md rounded border border-primary hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">fact_check</span>
+                  <span class="font-label text-label-md">Request Official Desk Verification</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="verify-confirmation" hidden class="bg-verified-container border border-verified rounded p-gutter-md flex items-center gap-gutter-sm text-on-verified-container">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <span id="verify-msg" class="font-body text-body-md">Ticket logged.</span>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline">
+          DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL
+        </p>
+        <p class="font-mono text-mono-sm text-outline">
+          24/7 Helpline: 1102 (CPLC Karachi)
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/static/js/svg_rig.js"></script>
+  <script>
+    const CASE_DATA = {{ case | tojson | safe }};
+    const pinTitle = document.getElementById('pin-title');
+    const pinDesc = document.getElementById('pin-desc');
+
+    window.DignityRig.renderInto(document.getElementById('dossier-svg-host'), CASE_DATA, {
+      interactive: true,
+      compact: false,
+      className: 'w-full max-w-xs h-auto',
+      onPinSelect(pin) {
+        pinTitle.textContent = `Zone ${pin.index} — ${pin.zone}`;
+        pinDesc.textContent = pin.note || 'Logged by authorized facility desk.';
+      },
+    });
+
+    document.getElementById('poster-btn').addEventListener('click', () => {
+      window.DignityRig.openSafeSharePoster(CASE_DATA);
+    });
+
+    document.getElementById('verification-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resp = await fetch('/api/verify-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          case_id: CASE_DATA.case_id,
+          family_name: document.getElementById('vf-name').value.trim(),
+          phone: document.getElementById('vf-phone').value.trim(),
+          relationship: document.getElementById('vf-rel').value,
+          confirming_detail: document.getElementById('vf-detail').value.trim(),
+        }),
+      });
+      const data = await resp.json();
+      const box = document.getElementById('verify-confirmation');
+      const msg = document.getElementById('verify-msg');
+      if (resp.ok) {
+        msg.textContent = `Ticket #${data.ticket.id} logged. ${CASE_DATA.facility_short || 'Facility'} Welfare Desk will contact you shortly.`;
+        box.hidden = false;
+        e.target.reset();
+      } else {
+        alert(data.detail || 'Could not submit verification ticket.');
+      }
+    });
+  </script>
+</body></html>

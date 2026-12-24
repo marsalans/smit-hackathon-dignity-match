@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Verification &amp; Governance Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC', 'surface': '#FFFFFF', 'surface-subtle': '#F1F5F9', 'surface-muted': '#E2E8F0',
+        'primary': '#0F2942', 'on-primary': '#FFFFFF', 'primary-container': '#E9F1FF', 'on-primary-container': '#011D35',
+        'accent': '#0D9488', 'accent-dark': '#0F766E', 'on-accent-dark': '#FFFFFF', 'accent-container': '#CCFBF1', 'on-accent-container': '#003732',
+        'warning': '#B36205', 'warning-container': '#FEF3C7', 'on-warning-container': '#6E3900',
+        'verified': '#059669', 'verified-container': '#D1FAE5', 'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A', 'restricted-container': '#FFEDEA', 'on-restricted-container': '#690005',
+        'on-surface': '#0F2942', 'on-surface-variant': '#43474D', 'outline': '#64748B', 'outline-variant': '#E2E8F0',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary">DignityMatch KHI</span>
+          </a>
+          <span role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Staff navigation" class="flex items-center gap-gutter-lg">
+          <a href="/desk/intake" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Intake Desk</a>
+          <a href="/desk/queue" class="font-label text-label-lg text-accent-dark border-b-2 border-accent-dark pb-gutter-xs">Verification Queue</a>
+          <button id="signout-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change cursor-pointer">
+            <span>{{ user.role }} • Sign Out</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary">Verification &amp; Governance Queue</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Inter-agency command center for family verification tickets, NADRA/SFDL updates, partner approvals, and zero-leak audits.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-md py-gutter-xs rounded-full border border-verified font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+          <span>0 Public Vault Exposures</span>
+        </span>
+      </div>
+
+      <div>
+        <div role="tablist" aria-label="Governance queue sections" class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant mb-gutter-lg">
+          <button role="tab" id="tab-tickets" aria-selected="true" aria-controls="panel-tickets" tabindex="0" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-accent-dark text-primary font-label text-label-lg cursor-pointer">
+            <span>1. Family Verification Tickets ({{ tickets|length }})</span>
+          </button>
+          <button role="tab" id="tab-biometric" aria-selected="false" aria-controls="panel-biometric" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span>2. Biometric &amp; DNA Updater</span>
+          </button>
+          <button role="tab" id="tab-approvals" aria-selected="false" aria-controls="panel-approvals" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span>3. Partner Org Approvals ({{ pending_users|length }})</span>
+          </button>
+          <button role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" tabindex="-1" class="queue-tab px-gutter-md py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label text-label-lg cursor-pointer">
+            <span>4. Zero-Leak Privacy Audit Log</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Family Verification Tickets -->
+        <div role="tabpanel" id="panel-tickets" aria-labelledby="tab-tickets" tabindex="0" class="queue-panel">
+          <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Case ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Family Callback</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Private Confirming Detail</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Desk Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                {% for t in tickets %}
+                <tr class="hover:bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary"><a href="/case/{{ t.case_id }}" class="hover:underline">{{ t.case_id }}</a></td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">{{ t.family_name }} • {{ t.phone }}</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">"{{ t.confirming_detail }}"</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select data-ticket-status="{{ t.id }}" aria-label="Status for {{ t.case_id }}" class="bg-canvas text-primary border border-outline-variant rounded px-gutter-sm py-gutter-xs font-label text-label-sm">
+                      <option value="Pending" {% if t.status == 'Pending' %}selected{% endif %}>Pending</option>
+                      <option value="Desk Contacted" {% if t.status == 'Desk Contacted' %}selected{% endif %}>Desk Contacted</option>
+                      <option value="Reunited" {% if t.status == 'Reunited' %}selected{% endif %}>Reunited</option>
+                    </select>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Biometric & DNA Updater -->
+        <div role="tabpanel" id="panel-biometric" aria-labelledby="tab-biometric" tabindex="0" hidden class="queue-panel">
+          <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Case ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">NADRA Biometric Flag</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">SFDL DNA Sample Code</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                {% for c in cases[:10] %}
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-primary">{{ c.case_id }}</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <select data-nadra-select class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-sm">
+                      <option {% if c.nadra_biometric_status == 'Pending Match' %}selected{% endif %}>Pending Match</option>
+                      <option {% if c.nadra_biometric_status == 'NADRA Verified' %}selected{% endif %}>NADRA Verified</option>
+                      <option {% if c.nadra_biometric_status == 'No Print Quality' %}selected{% endif %}>No Print Quality</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <input data-sfdl-input type="text" value="{{ c.sfdl_sample_code or '' }}" placeholder="DNA-KHI-XXXX" class="bg-canvas border border-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" data-forensic-save="{{ c.case_id }}" class="bg-accent-dark text-on-accent-dark px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Save Update</button>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Partner Org Approvals -->
+        <div role="tabpanel" id="panel-approvals" aria-labelledby="tab-approvals" tabindex="0" hidden class="queue-panel">
+          <div class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Organization</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Operator &amp; Badge ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Status</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-primary">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                {% if pending_users %}
+                  {% for u in pending_users %}
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-primary">{{ u.org_name }}</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant">{{ u.name }} ({{ u.badge_id }}) • {{ u.email }}</td>
+                    <td class="px-gutter-md py-gutter-md"><span data-status-pill class="bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded-full font-mono text-mono-sm">{{ u.status }}</span></td>
+                    <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-sm">
+                      <button type="button" data-user-id="{{ u.id }}" data-approval-btn="APPROVE" class="bg-verified text-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Approve</button>
+                      <button type="button" data-user-id="{{ u.id }}" data-approval-btn="REJECT" class="bg-restricted-container text-on-restricted-container border border-restricted px-gutter-md py-gutter-xs rounded font-label text-label-sm cursor-pointer">Reject</button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="4" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-on-surface-variant">No pending partner operator enrollments. New submissions from /enroll will appear here.</td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Live Zero-Leak Privacy Audit Log -->
+        <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" tabindex="0" hidden class="queue-panel">
+          <div class="bg-primary text-on-primary rounded-md p-gutter-lg font-mono text-mono-sm flex flex-col gap-gutter-sm overflow-x-auto">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-outline">
+              <span>LIVE ZERO-LEAK PRIVACY AUDIT LEDGER (db={{ db_backend }} | vault={{ storage_backend }})</span>
+              <span class="text-verified-container">PUBLIC VAULT EXPOSURES: 0</span>
+            </div>
+            {% for log in audit_logs %}
+            <p>[{{ log.timestamp }}] {{ log.action }} actor={{ log.actor_email }} role={{ log.actor_role }}{% if log.case_id %} case={{ log.case_id }}{% endif %} {{ log.details }}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline">DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL</p>
+        <p class="font-mono text-mono-sm text-outline">24/7 Helpline: 1102 (CPLC Karachi)</p>
+      </div>
+    </footer>
+
+  </div>
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.getElementById('signout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/login';
+    });
+  </script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DignityMatch Karachi — Staff Intake Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC', 'surface': '#FFFFFF', 'surface-subtle': '#F1F5F9', 'surface-muted': '#E2E8F0',
+        'primary': '#0F2942', 'on-primary': '#FFFFFF', 'primary-container': '#E9F1FF', 'on-primary-container': '#011D35',
+        'accent': '#0D9488', 'accent-dark': '#0F766E', 'on-accent-dark': '#FFFFFF', 'accent-container': '#CCFBF1', 'on-accent-container': '#003732',
+        'warning': '#B36205', 'warning-container': '#FEF3C7', 'on-warning-container': '#6E3900',
+        'verified': '#059669', 'verified-container': '#D1FAE5', 'on-verified-container': '#065F46',
+        'restricted': '#BA1A1A', 'restricted-container': '#FFEDEA', 'on-restricted-container': '#690005',
+        'on-surface': '#0F2942', 'on-surface-variant': '#43474D', 'outline': '#64748B', 'outline-variant': '#E2E8F0',
+        'swatch-navy': '#1E3A5F', 'swatch-charcoal': '#334155',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary">DignityMatch KHI</span>
+          </a>
+          <span role="status" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-gutter-sm py-gutter-xs rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-body-sm text-accent-dark" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm">Zero Graphic Imagery Enforced</span>
+          </span>
+        </div>
+
+        <nav aria-label="Staff navigation" class="flex items-center gap-gutter-lg">
+          <a href="/desk/intake" class="font-label text-label-lg text-accent-dark border-b-2 border-accent-dark pb-gutter-xs">Intake Desk</a>
+          <a href="/desk/queue" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Verification Queue</a>
+          <button id="signout-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change cursor-pointer">
+            <span>{{ user.role }} • Sign Out</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary">Staff Intake Desk</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Convert raw multilingual intake notes into a structured, non-graphic public candidate profile.
+          </p>
+        </div>
+        <span class="font-mono text-mono-md text-primary bg-surface px-gutter-md py-gutter-xs rounded border border-outline-variant">
+          Next ID: {{ draft_case_id }}
+        </span>
+      </div>
+
+      <form id="intake-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start" enctype="multipart/form-data">
+
+        <!-- Left Column -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary">Case Category</span>
+              <div class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Case category">
+                <button type="button" data-cat="Lost / Shelter" class="cat-btn bg-primary text-on-primary px-gutter-md py-gutter-sm rounded border border-primary font-label text-label-sm cursor-pointer">Lost / Shelter</button>
+                <button type="button" data-cat="Unconscious ER Patient" class="cat-btn bg-canvas text-on-surface-variant px-gutter-md py-gutter-sm rounded border border-outline-variant hover:border-accent font-label text-label-sm cursor-pointer">Unconscious ER Patient</button>
+                <button type="button" data-cat="Unidentified Case" class="cat-btn bg-canvas text-on-surface-variant px-gutter-md py-gutter-sm rounded border border-outline-variant hover:border-accent font-label text-label-sm cursor-pointer">Unidentified Case</button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary">Raw Intake Notes (Urdu / Roman Urdu / English)</span>
+              <textarea id="intake-notes" name="notes" rows="4" required class="w-full bg-canvas text-on-surface placeholder-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent-container focus:outline-none">Elderly male brought to Edhi Sohrab Goth from Saddar. Wearing navy shalwar kameez, charcoal waistcoat. Old scar on left forearm, silver watch on left wrist.</textarea>
+            </label>
+
+            <!-- Safe Clothing / Item Photo Uploader (Gemini Vision) -->
+            <div class="bg-canvas border border-dashed border-accent rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-accent-dark">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+                  <span class="font-label text-label-md">Safe Clothing / Personal Item Photo</span>
+                </div>
+                <span class="font-label text-label-sm bg-accent-container text-on-accent-container px-gutter-sm py-gutter-xs rounded-full">Gemini Vision</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Upload photos of garments, watches, or sandals only. AI extracts color swatches and fabric patterns without publishing raw photos.
+              </p>
+              <label class="inline-flex items-center justify-center gap-gutter-xs bg-surface text-primary px-gutter-md py-gutter-sm rounded border border-outline-variant hover:bg-surface-subtle cursor-pointer w-fit">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload_file</span>
+                <span class="font-label text-label-sm">Select Clothing / Item Image</span>
+                <input name="safe_item_image" type="file" accept="image/*" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <!-- Locked Red-Bordered Private Evidence Vault Upload -->
+          <div class="bg-restricted-container border-2 border-restricted rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-restricted">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+              <h2 class="font-title text-title-md text-on-restricted-container">
+                Private Evidence Vault Upload (Encrypted GCS — Never Shown Publicly)
+              </h2>
+            </div>
+            <p class="font-body text-body-sm text-on-restricted-container">
+              Strictly isolated for authorized hospital, CPLC, and SFDL verification officers. Never sent to AI. Zero public URLs are generated; access is logged in the Zero-Leak Privacy Audit.
+            </p>
+            <label class="inline-flex items-center justify-center gap-gutter-xs bg-surface text-restricted px-gutter-md py-gutter-sm rounded border border-restricted hover:bg-restricted-container cursor-pointer w-fit">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">enhanced_encryption</span>
+              <span class="font-label text-label-md">Upload to Encrypted Vault</span>
+              <input name="vault_file" type="file" class="sr-only">
+            </label>
+          </div>
+
+        </section>
+
+        <!-- Right Column: Live Preview -->
+        <section class="lg:col-span-6 bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+            <h2 class="font-headline text-headline-md text-primary">Live Safe Profile Preview</h2>
+            <span class="inline-flex items-center gap-gutter-xs bg-verified-container text-on-verified-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">Zero Graphic Imagery</span>
+          </div>
+
+          <div class="bg-canvas border border-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row items-center gap-gutter-lg">
+            <div id="live-svg-preview" class="w-32 h-48 shrink-0 flex items-center justify-center"></div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-outline">Generated Vector Layers</span>
+              <div id="live-swatches" class="flex flex-wrap items-center gap-gutter-xs"></div>
+              <span id="live-pin-badge" class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs rounded font-label text-label-sm w-fit">Detecting traits…</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Live Extracted JSON Traits</span>
+            <pre class="bg-primary text-on-primary rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto leading-relaxed"><code id="live-json-preview">{}</code></pre>
+          </div>
+
+          <button id="publish-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-accent-dark text-on-accent-dark px-gutter-xl py-gutter-md rounded border border-accent-dark hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+            <span class="font-label text-label-lg">Publish Safe Case Profile</span>
+          </button>
+
+          <div id="publish-toast" hidden class="bg-verified-container border border-verified rounded p-gutter-md flex items-center gap-gutter-sm text-on-verified-container"></div>
+        </section>
+
+      </form>
+
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-outline">DignityMatch Karachi • Edhi • Chhipa • JPMC • Civil Hospital • CPLC • NADRA • SFDL</p>
+        <p class="font-mono text-mono-sm text-outline">24/7 Helpline: 1102 (CPLC Karachi)</p>
+      </div>
+    </footer>
+
+  </div>
+  <script src="/static/js/svg_rig.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.getElementById('signout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/login';
+    });
+  </script>
+</body></html>
